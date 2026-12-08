@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Guida in italiano per partner e facilitatori del progetto DigiVillae: un percorso in otto fasi per costruire sfide territoriali condivise con comunità, stakeholder e istituzioni. Ogni fase ha domande guida, passi, metodi con strumenti digitali e non digitali, checklist e fonti. Pagina lunga in stile toolkit di co-design partecipativo, con menu, diagramma del percorso, ruoli, template e regole sui dati.">
+<title>Guida DigiVillae: percorso partecipativo</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout: segue il tema di digivillae.eu: barra superiore grigia, header bianco con loghi e menu maiuscolo, banner teal a piastrelle, contenuti su fondo grigio chiaro con schede bianche bordate di teal.
+   Tema unico chiaro, come il sito. Colori misurati sullo screenshot del sito. */
+:root {
+  --page: #f4f8fa;        /* fondo pagina e barra superiore del sito */
+  --white: #ffffff;       /* header e schede */
+  --ink: #000000;         /* titoli e testi del sito */
+  --muted: #3d4a4f;       /* testo secondario */
+  --navy: #1f4258;        /* "Home" nel breadcrumb */
+  --teal: #18baa8;        /* colore principale del sito */
+  --teal-2: #12a896;      /* piastrelle del banner */
+  --teal-3: #129c96;
+  --teal-ink: #00756a;    /* teal scurito per testo piccolo su bianco */
+  --line: #cfe3e0;
+  --eu: #003399;          /* blu Interreg/UE */
+  --font: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --max: 1200px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--page); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.65; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--white); }
+a { color: var(--teal-ink); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--eu); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font); line-height: 1.2; text-wrap: balance; margin: 0; color: var(--ink); }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+p { margin: 0; }
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: clamp(48px, 7vw, 80px); }
+.band.white { background: var(--white); }
+.eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-ink); }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 64ch; }
+.section-head { display: grid; gap: 12px; margin-bottom: 36px; max-width: 72ch; }
+.card { background: var(--white); border: 1px solid var(--teal); border-radius: 14px; }
+
+/* barra superiore + header come il sito */
+.utility { background: var(--page); }
+.utility .wrap { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding-block: 10px; font-size: 0.8rem; font-weight: 600; }
+.flag { display: inline-flex; width: 26px; height: 16px; border: 1px solid var(--line); }
+.flag i { flex: 1; }
+.lang-note { color: var(--muted); font-weight: 500; }
+header.site { background: var(--white); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; box-shadow: 0 1px 0 var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 16px; }
+.bar img { height: 72px; width: auto; }
+nav.site-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 34px; max-width: 640px; }
+nav.site-nav a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.98rem; text-transform: uppercase; letter-spacing: 0.01em; }
+nav.site-nav a:hover { color: var(--teal); }
+@media (max-width: 980px) { nav.site-nav { display: none; } .bar img { height: 54px; } }
+
+/* banner teal a piastrelle */
+.banner { background-color: var(--teal); background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjQ4MCIgdmlld0JveD0iMCAwIDE2MDAgNDgwIj48cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI0ODAiIGZpbGw9IiMxOGJhYTgiLz48cG9seWdvbiBwb2ludHM9IjMyLC04MCAxNzYsLTc0IDIwNSwtMjkgNjEsLTM1IiBmaWxsPSIjMTJhODk2Ii8+PHBvbHlnb24gcG9pbnRzPSIyMDYsLTgwIDMxOCwtNzQgMzQ5LC0zMCAyMzcsLTM2IiBmaWxsPSIjMTZiM2ExIi8+PHBvbHlnb24gcG9pbnRzPSI3MjgsLTgwIDg0NSwtNzQgODY0LC0yNSA3NDcsLTMxIiBmaWxsPSIjMTZiM2ExIi8+PHBvbHlnb24gcG9pbnRzPSIxMjI0LC04MCAxMzUyLC03NCAxMzc0LC0xOSAxMjQ2LC0yNSIgZmlsbD0iIzEyYTg5NiIvPjxwb2x5Z29uIHBvaW50cz0iMTQwNywtODAgMTU2MCwtNzQgMTU4MSwtMjcgMTQyOCwtMzMiIGZpbGw9IiMxMjljOTYiLz48cG9seWdvbiBwb2ludHM9IjE1NzcsLTgwIDE3MzIsLTc0IDE3NTEsLTMwIDE1OTYsLTM2IiBmaWxsPSIjMTI5Yzk2Ii8+PHBvbHlnb24gcG9pbnRzPSIxNzQ3LC04MCAxODg0LC03NCAxOTE2LC0yMiAxNzc5LC0yOCIgZmlsbD0iIzE2YjNhMSIvPjxwb2x5Z29uIHBvaW50cz0iLTM0MywwIC0xODMsNiAtMTU4LDUzIC0zMTgsNDciIGZpbGw9IiMxMmE4OTYiLz48cG9seWdvbiBwb2ludHM9Ii0xNjQsMCAtMjMsNiA5LDU4IC0xMzIsNTIiIGZpbGw9IiMxNmIzYTEiLz48cG9seWdvbiBwb2ludHM9Ii04LDAgMTA5LDYgMTQwLDY0IDIzLDU4IiBmaWxsPSIjMTI5Yzk2Ii8+PHBvbHlnb24gcG9pbnRzPSIxNjQsMCAzMDUsNiAzMjQsNjEgMTgzLDU1IiBmaWxsPSIjMTJhODk2Ii8+PHBvbHlnb24gcG9pbnRzPSIzNDgsMCA1MDgsNiA1MzYsNTggMzc2LDUyIiBmaWxsPSIjMTZiM2ExIi8+PHBvbHlnb24gcG9pbnRzPSI1MTgsMCA2NTcsNiA2NzcsNTAgNTM4LDQ0IiBmaWxsPSIjMTZiM2ExIi8+PHBvbHlnb24gcG9pbnRzPSI2NzIsMCA3ODUsNiA4MTIsNzAgNjk5LDY0IiBmaWxsPSIjMTZiM2ExIi8+PHBvbHlnb24gcG9pbnRzPSIxMDIxLDAgMTEzMiw2IDExNjEsNjIgMTA1MCw1NiIgZmlsbD0iIzEyOWM5NiIvPjxwb2x5Z29uIHBvaW50cz0iMTE5NSwwIDEzMDgsNiAxMzM1LDU0IDEyMjIsNDgiIGZpbGw9IiMxMjljOTYiLz48cG9seWdvbiBwb2ludHM9IjEzNjIsMCAxNDk3LDYgMTUxNyw2MyAxMzgyLDU3IiBmaWxsPSIjMTI5Yzk2Ii8+PHBvbHlnb24gcG9pbnRzPSIxNTM3LDAgMTY2NCw2IDE2OTUsNTIgMTU2OCw0NiIgZmlsbD0iIzE2YjNhMSIvPjxwb2x5Z29uIHBvaW50cz0iMTcwMSwwIDE4NTQsNiAxODc5LDYwIDE3MjYsNTQiIGZpbGw9IiMxMjljOTYiLz48cG9seWdvbiBwb2ludHM9Ii01MCw4MCA5MSw4NiAxMTQsMTQ2IC0yNywxNDAiIGZpbGw9IiMxNmIzYTEiLz48cG9seWdvbiBwb2ludHM9IjQ3OSw4MCA2MjUsODYgNjQ3LDEzOCA1MDEsMTMyIiBmaWxsPSIjMTJhODk2Ii8+PHBvbHlnb24gcG9pbnRzPSI2NDcsODAgNzgyLDg2IDgxMiwxNDAgNjc3LDEzNCIgZmlsbD0iIzE2YjNhMSIvPjxwb2x5Z29uIHBvaW50cz0iOTcxLDgwIDEwOTMsODYgMTExNywxMzAgOTk1LDEyNCIgZmlsbD0iIzE2YjNhMSIvPjxwb2x5Z29uIHBvaW50cz0iLTkwLDE2MCAyNCwxNjYgNTQsMjE0IC02MCwyMDgiIGZpbGw9IiMxMjljOTYiLz48cG9seWdvbiBwb2ludHM9IjkxLDE2MCAyMzksMTY2IDI3MiwyMTkgMTI0LDIxMyIgZmlsbD0iIzEyYTg5NiIvPjxwb2x5Z29uIHBvaW50cz0iNDM0LDE2MCA1NzQsMTY2IDYwMSwyMjMgNDYxLDIxNyIgZmlsbD0iIzEyYTg5NiIvPjxwb2x5Z29uIHBvaW50cz0iNzY4LDE2MCA5MDgsMTY2IDkzMSwyMzAgNzkxLDIyNCIgZmlsbD0iIzEyYTg5NiIvPjxwb2x5Z29uIHBvaW50cz0iMTExMSwxNjAgMTIzMCwxNjYgMTI0OCwyMzAgMTEyOSwyMjQiIGZpbGw9IiMxNmIzYTEiLz48cG9seWdvbiBwb2ludHM9IjEyNzIsMTYwIDE0MjYsMTY2IDE0NjAsMjE2IDEzMDYsMjEwIiBmaWxsPSIjMTZiM2ExIi8+PHBvbHlnb24gcG9pbnRzPSIxNDUxLDE2MCAxNjEwLDE2NiAxNjQ0LDIxNSAxNDg1LDIwOSIgZmlsbD0iIzE2YjNhMSIvPjxwb2x5Z29uIHBvaW50cz0iMTYyOSwxNjAgMTc4OSwxNjYgMTgxNCwyMTQgMTY1NCwyMDgiIGZpbGw9IiMxNmIzYTEiLz48cG9seWdvbiBwb2ludHM9Ii00NjMsMjQwIC0zNDEsMjQ2IC0zMDgsMzA0IC00MzAsMjk4IiBmaWxsPSIjMTZiM2ExIi8+PHBvbHlnb24gcG9pbnRzPSItMzAwLDI0MCAtMTQwLDI0NiAtMTA3LDI5NiAtMjY3LDI5MCIgZmlsbD0iIzE2YjNhMSIvPjxwb2x5Z29uIHBvaW50cz0iNTEsMjQwIDE4OSwyNDYgMjE4LDI5OSA4MCwyOTMiIGZpbGw9IiMxMmE4OTYiLz48cG9seWdvbiBwb2ludHM9IjkwOSwyNDAgMTAxOSwyNDYgMTA0OCwzMDMgOTM4LDI5NyIgZmlsbD0iIzEyYTg5NiIvPjxwb2x5Z29uIHBvaW50cz0iMTA2MywyNDAgMTE5NywyNDYgMTIyMSwzMTAgMTA4NywzMDQiIGZpbGw9IiMxNmIzYTEiLz48cG9seWdvbiBwb2ludHM9IjEyNDMsMjQwIDE0MDMsMjQ2IDE0MzEsMzA4IDEyNzEsMzAyIiBmaWxsPSIjMTJhODk2Ii8+PHBvbHlnb24gcG9pbnRzPSIxNDEyLDI0MCAxNTUxLDI0NiAxNTcxLDMwMCAxNDMyLDI5NCIgZmlsbD0iIzEyOWM5NiIvPjxwb2x5Z29uIHBvaW50cz0iLTE1MCwzMjAgLTMxLDMyNiAyLDM4NyAtMTE3LDM4MSIgZmlsbD0iIzE2YjNhMSIvPjxwb2x5Z29uIHBvaW50cz0iMTcwLDMyMCAyODAsMzI2IDMwMSwzODggMTkxLDM4MiIgZmlsbD0iIzEyOWM5NiIvPjxwb2x5Z29uIHBvaW50cz0iMzQ2LDMyMCA0NjksMzI2IDQ5NSwzNjggMzcyLDM2MiIgZmlsbD0iIzEyOWM5NiIvPjxwb2x5Z29uIHBvaW50cz0iODU4LDMyMCAxMDAyLDMyNiAxMDI0LDM4MSA4ODAsMzc1IiBmaWxsPSIjMTJhODk2Ii8+PHBvbHlnb24gcG9pbnRzPSIxMDMxLDMyMCAxMTcwLDMyNiAxMjA0LDM4OSAxMDY1LDM4MyIgZmlsbD0iIzE2YjNhMSIvPjxwb2x5Z29uIHBvaW50cz0iMTIwNiwzMjAgMTMyNCwzMjYgMTM0NiwzODUgMTIyOCwzNzkiIGZpbGw9IiMxMmE4OTYiLz48cG9seWdvbiBwb2ludHM9IjEzNjUsMzIwIDE1MTMsMzI2IDE1MzUsMzY4IDEzODcsMzYyIiBmaWxsPSIjMTI5Yzk2Ii8+PHBvbHlnb24gcG9pbnRzPSItNTQ3LDQwMCAtNDAyLDQwNiAtMzc0LDQ0OSAtNTE5LDQ0MyIgZmlsbD0iIzE2YjNhMSIvPjxwb2x5Z29uIHBvaW50cz0iLTM3Nyw0MDAgLTIzMiw0MDYgLTIwNyw0NDkgLTM1Miw0NDMiIGZpbGw9IiMxMjljOTYiLz48cG9seWdvbiBwb2ludHM9Ii0yNCw0MDAgMTE0LDQwNiAxMzIsNDY1IC02LDQ1OSIgZmlsbD0iIzEyYTg5NiIvPjxwb2x5Z29uIHBvaW50cz0iMTQ5LDQwMCAyOTEsNDA2IDMyNSw0NjcgMTgzLDQ2MSIgZmlsbD0iIzEyOWM5NiIvPjxwb2x5Z29uIHBvaW50cz0iMzE0LDQwMCA0NTYsNDA2IDQ4OSw0NjUgMzQ3LDQ1OSIgZmlsbD0iIzEyOWM5NiIvPjxwb2x5Z29uIHBvaW50cz0iNDc4LDQwMCA2MjMsNDA2IDY1NSw0NTQgNTEwLDQ0OCIgZmlsbD0iIzEyOWM5NiIvPjxwb2x5Z29uIHBvaW50cz0iNjUyLDQwMCA3OTAsNDA2IDgxMCw0NTggNjcyLDQ1MiIgZmlsbD0iIzEyOWM5NiIvPjxwb2x5Z29uIHBvaW50cz0iODE2LDQwMCA5NjgsNDA2IDk4OSw0NTcgODM3LDQ1MSIgZmlsbD0iIzEyOWM5NiIvPjxwb2x5Z29uIHBvaW50cz0iMTAwMCw0MDAgMTE1Miw0MDYgMTE3NCw0NTkgMTAyMiw0NTMiIGZpbGw9IiMxNmIzYTEiLz48cG9seWdvbiBwb2ludHM9IjExNjQsNDAwIDEyODgsNDA2IDEzMTgsNDUxIDExOTQsNDQ1IiBmaWxsPSIjMTZiM2ExIi8+PHBvbHlnb24gcG9pbnRzPSIxNDk3LDQwMCAxNjE3LDQwNiAxNjQ4LDQ3MCAxNTI4LDQ2NCIgZmlsbD0iIzE2YjNhMSIvPjxwb2x5Z29uIHBvaW50cz0iLTgwLDQ4MCA1MSw0ODYgODMsNTQ1IC00OCw1MzkiIGZpbGw9IiMxNmIzYTEiLz48cG9seWdvbiBwb2ludHM9IjEwMiw0ODAgMjMzLDQ4NiAyNjAsNTQ0IDEyOSw1MzgiIGZpbGw9IiMxMmE4OTYiLz48cG9seWdvbiBwb2ludHM9IjQzNyw0ODAgNTUzLDQ4NiA1NzksNTMwIDQ2Myw1MjQiIGZpbGw9IiMxNmIzYTEiLz48cG9seWdvbiBwb2ludHM9Ijc3OCw0ODAgOTM2LDQ4NiA5NjcsNTMyIDgwOSw1MjYiIGZpbGw9IiMxNmIzYTEiLz48cG9seWdvbiBwb2ludHM9Ijk1Nyw0ODAgMTA5OSw0ODYgMTEzMiw1NDYgOTkwLDU0MCIgZmlsbD0iIzE2YjNhMSIvPjxwb2x5Z29uIHBvaW50cz0iMTQ2Myw0ODAgMTU3Nyw0ODYgMTU5NSw1MzYgMTQ4MSw1MzAiIGZpbGw9IiMxMmE4OTYiLz48L3N2Zz4="); background-size: cover; background-position: center; }
+.banner .wrap { padding-block: clamp(40px, 6vw, 72px); display: grid; gap: 22px; }
+.crumbs { font-size: 1.05rem; color: var(--navy); }
+.crumbs a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.banner p.intro { font-size: clamp(1.02rem, 1.6vw, 1.25rem); max-width: 60ch; line-height: 1.75; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.03em; border: 2px solid var(--ink); }
+.btn.dark { background: var(--ink); color: var(--white); }
+.btn.light { background: var(--white); color: var(--ink); border-color: var(--white); }
+
+/* sotto-menu della guida */
+.subnav { background: var(--white); border-bottom: 1px solid var(--line); }
+.subnav .wrap { display: flex; gap: 8px 26px; flex-wrap: wrap; padding-block: 14px; font-size: 0.88rem; font-weight: 600; }
+.subnav span { color: var(--muted); }
+.subnav a { color: var(--ink); text-decoration: none; }
+.subnav a:hover { color: var(--teal-ink); }
+
+
+/* ---------- nuova struttura ---------- */
+.tag { white-space: nowrap; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 999px; text-align: center; }
+.tag.pres { background: var(--teal); color: var(--ink); }
+.tag.dig { background: var(--navy); color: var(--white); }
+:root { --hl: #fff1a8; }
+body { margin: 0; }
+section[id], article[id] { scroll-margin-top: 170px; }
+@media (max-width: 980px) { section[id], article[id] { scroll-margin-top: 158px; } }
+mark.todo { background: var(--hl); color: var(--ink); font-weight: 700; padding: 0 4px; border: 1px dashed var(--ink); border-radius: 4px; white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.subnav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 104px); z-index: 8; }
+@media (max-width: 980px) { .subnav { top: calc(env(safe-area-inset-top, 0px) + 86px); } }
+.subnav .wrap { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: thin; }
+.btn.light:hover, .btn.dark:hover { filter: brightness(0.95); }
+
+/* da dove nasce */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.two > * { min-width: 0; }
+.list-card { padding: 24px; display: grid; gap: 12px; align-content: start; }
+.list-card ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.callout { margin-top: 24px; padding: 22px 24px; background: var(--teal); border-radius: 14px; display: grid; gap: 6px; }
+.callout h3 { font-size: 1.25rem; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+
+/* principi */
+.principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: p; }
+.principles li { padding: 20px; display: grid; gap: 8px; align-content: start; min-width: 0; border-top: 4px solid var(--teal); background: var(--white); border-radius: 0 0 14px 14px; }
+.principles li::before { counter-increment: p; content: counter(p); font-weight: 800; font-size: 1.6rem; color: var(--teal-ink); line-height: 1; }
+.principles p { font-size: 0.94rem; color: var(--muted); }
+@media (max-width: 1100px) { .principles { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .principles { grid-template-columns: 1fr; } }
+
+/* schema 8 fasi */
+.flow-wrap { padding: 28px; }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+.flow li { min-width: 0; position: relative; }
+.step { display: grid; justify-items: center; gap: 8px; padding: 14px 6px; text-decoration: none; color: var(--ink); border-radius: 12px; text-align: center; }
+.step:hover { background: var(--page); }
+.snum { width: 48px; height: 48px; border-radius: 999px; background: var(--teal); color: var(--ink); display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; }
+.sname { font-weight: 700; font-size: 0.92rem; line-height: 1.25; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; top: 37px; right: -9px; width: 8px; height: 8px; border-top: 2.5px solid var(--teal-ink); border-right: 2.5px solid var(--teal-ink); transform: rotate(45deg); }
+.loop { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-top: 4px; }
+.loop-line { grid-column: 2 / 9; position: relative; height: 34px; margin-inline: calc(50% / 7 - 5px) calc(50% / 7 - 5px); border: 3px solid var(--teal-ink); border-top: 0; border-radius: 0 0 16px 16px; }
+.loop-line::before { content: ""; position: absolute; left: -9px; top: -6px; border: 7.5px solid transparent; border-bottom: 10px solid var(--teal-ink); border-top: 0; }
+.loop-label { grid-column: 2 / 9; text-align: center; font-size: 0.88rem; font-weight: 600; color: var(--teal-ink); margin-top: 8px; }
+.loop-mobile { display: none; }
+.flow-legend { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 0.9rem; align-items: center; }
+.flow-legend span.tag { margin-right: 6px; }
+@media (max-width: 980px) {
+  .flow { grid-template-columns: repeat(4, 1fr); row-gap: 14px; }
+  .flow li:nth-child(4)::after { display: none; }
+  .loop { display: none; }
+  .loop-mobile { display: flex; gap: 10px; align-items: center; margin-top: 16px; padding: 12px 14px; background: var(--page); border-radius: 10px; font-weight: 600; font-size: 0.9rem; color: var(--teal-ink); }
+  .loop-mobile svg { flex: none; width: 22px; height: 22px; stroke: var(--teal-ink); }
+}
+@media (max-width: 520px) {
+  .flow { grid-template-columns: repeat(2, 1fr); }
+  .flow li:nth-child(2n)::after { display: none; }
+  .flow-wrap { padding: 18px; }
+}
+
+/* menu delle fasi */
+.phase-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.phase-nav a { padding: 7px 14px; border-radius: 999px; background: var(--white); border: 1px solid var(--teal); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+.phase-nav a:hover { background: var(--teal); }
+
+/* scheda fase */
+.fase { padding: clamp(18px, 3vw, 32px); display: grid; gap: 22px; margin-bottom: 28px; }
+.fase-head { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.fnum { width: 64px; height: 64px; border-radius: 999px; background: var(--teal); display: grid; place-items: center; font-weight: 800; font-size: 1.8rem; }
+.fase-head h3 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin: 2px 0 8px; }
+.fobj { font-size: 1.05rem; max-width: 70ch; }
+.fase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+.fase-grid > * { min-width: 0; }
+.blk { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.blk.wide { grid-column: 1 / -1; }
+.blk.alt { background: var(--page); border-radius: 10px; padding: 16px 18px; }
+h4 { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-ink); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.blk ul, .blk ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.blk ol.steps { padding-left: 24px; }
+.blk ul.qs li::marker { content: "? "; color: var(--teal-ink); font-weight: 800; }
+.note { font-size: 0.92rem; color: var(--muted); }
+.tscroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { background: var(--page); font-weight: 700; }
+.tools-t { min-width: 560px; }
+.tools-t tbody th { width: 170px; font-weight: 600; color: var(--muted); background: var(--white); }
+.quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.quad > div { background: var(--page); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; font-size: 0.94rem; }
+@media (max-width: 1000px) { .quad { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .fase-grid { grid-template-columns: 1fr; } .quad { grid-template-columns: 1fr; } .fnum { width: 48px; height: 48px; font-size: 1.3rem; } }
+ul.check { list-style: none; padding: 0 !important; }
+ul.check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+ul.check input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--teal-ink); flex: none; }
+.fsrc { font-size: 0.82rem; color: var(--muted); }
+.back { font-size: 0.85rem; font-weight: 600; }
+.back a { text-decoration: none; }
+
+/* ruoli */
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.roles > div { display: grid; gap: 8px; align-content: start; padding-top: 16px; border-top: 4px solid var(--teal); min-width: 0; }
+.roles .fases { font-size: 0.82rem; font-weight: 700; color: var(--teal-ink); }
+.roles-more { margin-top: 28px; padding: 20px 22px; display: grid; gap: 8px; }
+.roles-more ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+@media (max-width: 900px) { .roles { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .roles { grid-template-columns: 1fr; } }
+
+/* criteri e confronto */
+.criteria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; padding: 0; margin: 0 0 20px; }
+.criteria li { padding: 16px; font-weight: 600; font-size: 0.92rem; display: grid; gap: 8px; align-content: start; }
+.criteria li small { font-weight: 500; color: var(--muted); font-size: 0.82rem; }
+.criteria svg { width: 22px; height: 22px; stroke: var(--teal-ink); }
+@media (max-width: 900px) { .criteria { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .criteria { grid-template-columns: 1fr; } }
+.disclaimer { margin: 0 0 28px; padding: 14px 18px; background: var(--white); border-left: 0; border: 1px solid var(--line); border-radius: 10px; font-size: 0.92rem; }
+.cmp { min-width: 760px; background: var(--white); }
+.cmp tbody th { font-weight: 700; width: 200px; background: var(--white); }
+.cmp tr.gstart > * { border-top: 2px solid var(--line); }
+.cmp a.fl { font-size: 0.8rem; font-weight: 600; text-decoration: none; }
+
+/* modelli */
+.models { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.model { padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.model .eyebrow { margin-bottom: -4px; }
+.model ol, .model ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.form-t th { width: 38%; background: var(--page); font-weight: 600; }
+.form-t td { color: var(--muted); }
+@media (max-width: 860px) { .models { grid-template-columns: 1fr; } }
+
+/* privacy */
+.privacy { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.privacy li { padding: 18px; display: grid; gap: 6px; align-content: start; }
+.privacy p { font-size: 0.92rem; color: var(--muted); }
+
+/* fonti */
+.refs { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 0.94rem; }
+.refs a { word-break: break-word; }
+.src-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.src-grid > * { min-width: 0; display: grid; gap: 12px; align-content: start; }
+@media (max-width: 860px) { .src-grid { grid-template-columns: 1fr; } }
+.credits { margin-top: 32px; padding: 22px; display: grid; gap: 6px; }
+
+/* footer */
+footer { background: var(--white); border-top: 1px solid var(--line); padding-block: 40px; font-size: 0.88rem; color: var(--muted); }
+.foot-cols { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
+.foot-cols > div { display: grid; gap: 4px; min-width: 0; }
+.foot-cols b { color: var(--ink); }
+
+@media print {
+  .utility, header.site, .subnav, .phase-nav, .back, .ctas { display: none !important; }
+  .banner { background-image: none; }
+  .fase { break-inside: auto; }
+  .tscroll { overflow: visible; }
+}
+/* testata e introduzione */
+:root { --teal-deep: #1f7ea3; }
+.banner p.subtitle { font-size: clamp(1.15rem, 2.1vw, 1.55rem); font-weight: 700; line-height: 1.4; color: var(--ink); max-width: 44ch; }
+.intro-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: start; }
+.intro-grid > * { min-width: 0; }
+.intro-main { display: grid; gap: 18px; }
+.intro-main h2 { margin-bottom: 4px; }
+.intro-lead { font-size: clamp(1.12rem, 1.8vw, 1.3rem); line-height: 1.6; font-weight: 500; }
+.intro-main > p:not(.intro-lead) { color: var(--muted); font-size: 1.04rem; max-width: 62ch; }
+.intro-eight { padding: 26px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
+.eight-mark { position: relative; width: 104px; height: 104px; display: grid; place-items: center; }
+.eight-mark svg { position: absolute; inset: 0; width: 104px; height: 104px; stroke: var(--teal); }
+.eight-num { font-size: 3.6rem; font-weight: 800; color: var(--teal-ink); line-height: 1; }
+.intro-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; margin-top: 32px; align-items: center; }
+.intro-row > * { min-width: 0; }
+.intro-transfer { padding: 26px 28px; border-radius: 14px; background: linear-gradient(90deg, var(--teal) 0%, var(--teal-deep) 100%); }
+.intro-transfer p { color: var(--white); font-weight: 700; font-size: 1.08rem; line-height: 1.6; }
+.intro-transfer .big { display: block; font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.3; margin-bottom: 10px; }
+.intro-goal { font-size: clamp(1.15rem, 1.9vw, 1.4rem); font-weight: 600; line-height: 1.45; padding-top: 18px; border-top: 4px solid var(--teal); }
+@media (max-width: 860px) {
+  .intro-grid, .intro-row { grid-template-columns: 1fr; gap: 22px; }
+  .intro-row { margin-top: 22px; }
+}
+@media (max-width: 480px) { .intro-eight { grid-template-columns: 1fr; } .eight-mark { width: 84px; height: 84px; } .eight-mark svg { width: 84px; height: 84px; } .eight-num { font-size: 2.9rem; } }
+/* testo normale su sfondo colorato: bianco in grassetto, come sul sito */
+.callout { background: linear-gradient(90deg, var(--teal) 0%, var(--teal-deep) 100%); }
+.callout p { color: var(--white); font-weight: 700; font-size: 1.08rem; }
+
+.banner .crumbs, .banner .crumbs a { color: var(--white); font-weight: 700; }
+
+/* diagramma metodologico */
+.dg-card { padding: clamp(14px, 3vw, 32px); display: grid; gap: 24px; }
+.dg { width: 100%; height: auto; display: block; font-family: var(--font); }
+.dg-v { display: none; max-width: 480px; margin: 0 auto; }
+@media (max-width: 860px) { .dg-h { display: none; } .dg-v { display: block; } }
+.dg-open { fill: var(--teal); fill-opacity: .30; }
+.dg-close { fill: var(--teal-ink); fill-opacity: .16; }
+.dg-edge { fill: none; stroke: var(--teal); stroke-width: 2; }
+.dg-brk { stroke: var(--teal-ink); stroke-width: 2; stroke-linecap: round; }
+.dg-grp { font-size: 12px; font-weight: 700; letter-spacing: .06em; fill: var(--teal-ink); }
+.dg-seq { stroke: var(--teal-ink); stroke-width: 2.5; }
+.dg-seq-head { fill: none; stroke: var(--teal-ink); stroke-width: 2; }
+.dg-node { fill: var(--white); stroke: var(--teal-ink); stroke-width: 3; }
+.dg-node.s { fill: var(--navy); stroke: var(--navy); }
+.dg-num { font-size: 19px; font-weight: 800; fill: var(--ink); }
+.dg-num.s { fill: var(--white); }
+.dg-name { font-size: 17px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 4px; stroke-linejoin: round; }
+.dg-v .dg-name { font-size: 20px; }
+.dg-v .dg-grp { font-size: 14px; }
+.dg-n { cursor: pointer; }
+.dg a:hover .dg-node { stroke-width: 5; }
+.dg a:focus-visible { outline: none; }
+.dg a:focus-visible .dg-node { stroke: var(--eu); stroke-width: 5; }
+.dg-ret { fill: none; stroke: var(--navy); stroke-width: 4.5; stroke-linecap: round; }
+.dg-ret-head { fill: var(--navy); }
+.dg-ret-bg { fill: var(--white); stroke: var(--navy); stroke-width: 2; }
+.dg-ret-t { font-size: 15px; font-weight: 700; fill: var(--navy); }
+.dg-ret-t.v { font-size: 15px; }
+.dg-legend { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 0.9rem; align-items: center; }
+.dg-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.dg-legend svg { flex: none; }
+.dg-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.dg-groups > div { display: grid; gap: 6px; align-content: start; padding: 14px 16px; background: var(--page); border-radius: 10px; border-top: 4px solid var(--teal); min-width: 0; }
+.dg-groups > div.syn { border-top-color: var(--navy); }
+.dg-groups .fl { font-size: 0.78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-ink); }
+.dg-groups p { font-size: 0.94rem; }
+@media (max-width: 1000px) { .dg-groups { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .dg-groups { grid-template-columns: 1fr; } }
+
+</style><style>
+.subnav a, .subnav .subnav-label { padding: 4px 0; border-bottom: 3px solid transparent; }
+.subnav .wrap { align-items: center; }
+.subnav a.on { color: var(--teal-ink); border-bottom-color: var(--teal-ink); }
+.subnav .wrap { gap: 6px 26px; scroll-padding-inline: 16px; }
+@media (max-width: 600px) { .subnav .subnav-label { display: none; } .subnav .wrap { gap: 6px 20px; } }
+.mat-head { padding-bottom: 0; }
+.mat-head .section-head { margin-bottom: 20px; }
+.mat-nav { margin-bottom: 0; }
+.band.mat-first { padding-top: 40px; }
+.mlink { font-size: 0.92rem; font-weight: 600; }
+.how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+.how-grid p { padding-top: 16px; border-top: 4px solid var(--teal); font-size: 1.04rem; min-width: 0; }
+@media (max-width: 760px) { .how-grid { grid-template-columns: 1fr; gap: 22px; } }
+.mlink a { text-decoration: none; }
+.model .eyebrow a { color: inherit; text-decoration: none; }
+.model .eyebrow a:hover { text-decoration: underline; }
+
+/* schede fasi: affondo sulle metodologie e fonti (12/11/2026) */
+.mlist { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.meth-t { min-width: 680px; }
+.meth-t thead th { white-space: nowrap; }
+.meth-t thead th .tag { margin-right: 4px; }
+.meth-t tbody th { width: 200px; font-weight: 700; background: var(--white); }
+.meth-t td { min-width: 180px; }
+.blk.fonti { gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+.blk.fonti { font-size: 0.82rem; color: var(--muted); }
+.fsrc-label { font-weight: 700; color: var(--ink); margin-top: 6px; }
+.fsrc-groups { display: grid; gap: 8px; }
+.fsrc-m { font-weight: 600; color: var(--ink); }
+.blk ul.fsrc-list { list-style: none; padding-left: 14px; gap: 3px; }
+.fsrc-list li { position: relative; }
+.fsrc-list li::before { content: "–"; position: absolute; left: -13px; color: var(--teal-ink); }
+.quad ul.olist { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.models { grid-template-columns: 1fr; max-width: 760px; }
+.form-t tr.form-sec th { background: var(--teal); color: var(--ink); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="utility">
+<div class="wrap">
+<span class="lang-note">Versioni in francese e in inglese in preparazione</span>
+</div>
+</div>
+<header class="site">
+<div class="wrap bar">
+<a aria-label="Vai al sito DigiVillae" href="https://digivillae.eu/">
+<img alt="Interreg France–Italia ALCOTRA, cofinanziato dall'Unione Europea, DigiVillae" src="data:image/png;base64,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"/>
+</a>
+<nav aria-label="Menu del sito DigiVillae" class="site-nav">
+<a href="https://digivillae.eu/">Progetto</a>
+<a href="https://digivillae.eu/">Partner</a>
+<a href="https://digivillae.eu/">Territori</a>
+<a href="https://digivillae.eu/">Strategie</a>
+<a href="https://digivillae.eu/sfide/">Sfide e soluzioni</a>
+<a href="https://digivillae.eu/">Bandi</a>
+<a href="https://digivillae.eu/">News</a>
+</nav>
+</div>
+</header>
+<nav aria-label="Sezioni della guida" class="subnav">
+<div class="wrap"><a data-nav="perche" href="#perche">La guida</a><a data-nav="principi" href="#principi">I principi</a><a data-nav="funziona" href="#funziona">Come funziona il percorso</a><a data-nav="fasi" href="#fasi">Le otto fasi</a><a data-nav="ruoli" href="#ruoli">Ruoli e responsabilità</a><a data-nav="materiali" href="#materiali">Materiali e strumenti</a></div>
+</nav>
+<main id="top">
+<!-- 1. APERTURA -->
+<section class="banner" id="apertura">
+<div class="wrap">
+<h1 data-e="e2">Costruire sfide territoriali condivise</h1>
+<p class="subtitle" data-e="e3">Una guida pratica al co-design tra comunità, stakeholder e istituzioni</p>
+<div class="ctas">
+<a class="btn dark" href="#metodo">Il percorso in 8 fasi</a>
+</div>
+</div>
+</section><section class="band" id="perche">
+<div class="wrap">
+<div class="intro-grid">
+<div class="intro-main">
+<h2 data-e="e4">Perché questa guida</h2>
+<p class="intro-lead" data-e="e5">Dopo aver ascoltato la comunità e raccolto i bisogni, bisogna trasformarli in sfide concrete, con priorità, strategie e strumenti per affrontarle. Si usano diversi strumenti di coinvolgimento: workshop tematici, interviste, focus group e consultazioni online sulla piattaforma di progetto.</p>
+<p data-e="e6">Questa guida propone un metodo per accompagnare amministrazioni, operatori locali e consulenti nella costruzione di sfide territoriali condivise, attraverso un percorso di ascolto e co-design che coinvolge cittadini, stakeholder e istituzioni poiché trasformare i bisogni in sfide condivise non è automatico e le sfide che interessano un territorio raramente coincidono con i confini amministrativi di un singolo comune. Mobilità, accesso ai servizi, lavoro, cambiamenti demografici e qualità della vita coinvolgono comunità diverse e richiedono di mettere in relazione esperienze, bisogni e punti di vista in un processo di coinvolgimento di attori complesso, come testato nel progetto DigiVillae.</p>
+</div>
+<aside class="card intro-eight">
+<div aria-hidden="true" class="eight-mark">
+<span class="eight-num">8</span>
+<svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" viewbox="0 0 48 48"><path d="M40 24a16 16 0 1 1-4.7-11.3"></path><path d="M40 8v9h-9"></path></svg>
+</div>
+<p data-e="e7">Il percorso si articola in otto fasi, dalla mappatura degli attori alla restituzione dei risultati e al mantenimento di uno spazio di ascolto aperto. Le fasi costituiscono le componenti di un metodo completo e possono alimentarsi reciprocamente: nuovi bisogni e contributi possono infatti riaprire il ciclo di ascolto e arricchire il lavoro già svolto.</p>
+</aside>
+</div>
+<div class="intro-row">
+<div class="intro-transfer">
+<p data-e="e8"><strong class="big">La guida non propone un modello da replicare in modo identico</strong> Offre una struttura metodologica trasferibile, da adattare alle caratteristiche del territorio, alle persone da coinvolgere e alle risorse disponibili. Le fasi definiscono il percorso; strumenti e modalità operative possono essere scelti e adattati in base al contesto.</p>
+</div>
+<p class="intro-goal" data-e="e9">L'obiettivo è trasformare una pluralità di contributi in un insieme leggibile e motivato di sfide condivise, senza perdere le diverse prospettive da cui sono emerse.</p>
+</div>
+</div>
+</section><section class="band white" id="metodo">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow" data-e="e10">Il metodo</p>
+<h2 data-e="e11">Le otto fasi del percorso</h2>
+</div>
+<div class="card dg-card">
+<svg aria-labelledby="dg-title-h dg-desc" class="dg dg-h" role="img" viewbox="0 0 1120 400">
+<title id="dg-title-h">Diagramma delle otto fasi del percorso</title>
+<defs><marker id="ah-h" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="6" refy="5" viewbox="0 0 10 10"><path class="dg-ret-head" d="M0,0 L10,5 L0,10 z"></path></marker>
+<marker id="as-h" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="dg-seq-head" d="M0,1 L9,5 L0,9"></path></marker>
+<clippath id="rb-h"><path d="M40.0,150.0 C185.0,150.0 185.0,64.0 330.0,64.0 C400.0,64.0 400.0,160.0 470.0,160.0 C540.0,160.0 540.0,100.0 610.0,100.0 C675.0,100.0 675.0,160.0 740.0,160.0 C914.0,160.0 914.0,50.0 1088.0,50.0 L1088.0,294.0 C914.0,294.0 914.0,184.0 740.0,184.0 C675.0,184.0 675.0,244.0 610.0,244.0 C540.0,244.0 540.0,184.0 470.0,184.0 C400.0,184.0 400.0,280.0 330.0,280.0 C185.0,280.0 185.0,194.0 40.0,194.0 Z"></path></clippath></defs>
+<rect class="dg-open" clip-path="url(#rb-h)" height="400" width="330" x="0" y="0"></rect>
+<rect class="dg-close" clip-path="url(#rb-h)" height="400" width="140" x="330" y="0"></rect>
+<rect class="dg-open" clip-path="url(#rb-h)" height="400" width="140" x="470" y="0"></rect>
+<rect class="dg-close" clip-path="url(#rb-h)" height="400" width="130" x="610" y="0"></rect>
+<rect class="dg-open" clip-path="url(#rb-h)" height="400" width="380" x="740" y="0"></rect>
+<path class="dg-edge" d="M40.0,150.0 C185.0,150.0 185.0,64.0 330.0,64.0 C400.0,64.0 400.0,160.0 470.0,160.0 C540.0,160.0 540.0,100.0 610.0,100.0 C675.0,100.0 675.0,160.0 740.0,160.0 C914.0,160.0 914.0,50.0 1088.0,50.0"></path>
+<path class="dg-edge" d="M1088.0,294.0 C914.0,294.0 914.0,184.0 740.0,184.0 C675.0,184.0 675.0,244.0 610.0,244.0 C540.0,244.0 540.0,184.0 470.0,184.0 C400.0,184.0 400.0,280.0 330.0,280.0 C185.0,280.0 185.0,194.0 40.0,194.0"></path>
+<path class="dg-edge" d="M40.0,150.0 L40.0,194.0"></path>
+<line class="dg-brk" x1="26" x2="374" y1="34" y2="34"></line>
+<text class="dg-grp" text-anchor="middle" x="200.0" y="24">APERTURA</text>
+<line class="dg-brk" x1="418" x2="522" y1="34" y2="34"></line>
+<text class="dg-grp" text-anchor="middle" x="470.0" y="24">SINTESI</text>
+<line class="dg-brk" x1="566" x2="784" y1="34" y2="34"></line>
+<text class="dg-grp" text-anchor="middle" x="675.0" y="24">CONFRONTO E CONSOLIDAMENTO</text>
+<line class="dg-brk" x1="824" x2="1072" y1="34" y2="34"></line>
+<text class="dg-grp" text-anchor="middle" x="948.0" y="24">RESTITUZIONE E ASCOLTO APERTO</text>
+<line class="dg-seq" marker-end="url(#as-h)" x1="98" x2="170" y1="172" y2="172"></line>
+<line class="dg-seq" marker-end="url(#as-h)" x1="228" x2="300" y1="172" y2="172"></line>
+<line class="dg-seq" marker-end="url(#as-h)" x1="358" x2="440" y1="172" y2="172"></line>
+<line class="dg-seq" marker-end="url(#as-h)" x1="498" x2="580" y1="172" y2="172"></line>
+<line class="dg-seq" marker-end="url(#as-h)" x1="638" x2="710" y1="172" y2="172"></line>
+<line class="dg-seq" marker-end="url(#as-h)" x1="768" x2="838" y1="172" y2="172"></line>
+<line class="dg-seq" marker-end="url(#as-h)" x1="896" x2="998" y1="172" y2="172"></line>
+<path class="dg-ret" d="M1028,200 C1028,372 200,372 200,208" marker-end="url(#ah-h)"></path>
+<rect class="dg-ret-bg" height="34" rx="17" width="580" x="324.0" y="322"></rect>
+<text class="dg-ret-t" text-anchor="middle" x="614.0" y="344">↻ Nuovi bisogni e contributi possono riaprire il ciclo di ascolto</text>
+<a href="#fase-1"><g class="dg-n"><circle class="dg-node" cx="70" cy="172" r="24"></circle><text class="dg-num" text-anchor="middle" x="70" y="178">1</text><text class="dg-name" text-anchor="middle" x="70" y="134">Mappare</text></g></a>
+<a href="#fase-2"><g class="dg-n"><circle class="dg-node" cx="200" cy="172" r="24"></circle><text class="dg-num" text-anchor="middle" x="200" y="178">2</text><text class="dg-name" text-anchor="middle" x="200" y="134">Ascoltare</text></g></a>
+<a href="#fase-3"><g class="dg-n"><circle class="dg-node" cx="330" cy="172" r="24"></circle><text class="dg-num" text-anchor="middle" x="330" y="178">3</text><text class="dg-name" text-anchor="middle" x="330" y="134">Far emergere</text></g></a>
+<a href="#fase-4"><g class="dg-n"><circle class="dg-node s" cx="470" cy="172" r="24"></circle><text class="dg-num s" text-anchor="middle" x="470" y="178">4</text><text class="dg-name" text-anchor="middle" x="470" y="114">Raggruppare e</text><text class="dg-name" text-anchor="middle" x="470" y="134">sintetizzare</text></g></a>
+<a href="#fase-5"><g class="dg-n"><circle class="dg-node" cx="610" cy="172" r="24"></circle><text class="dg-num" text-anchor="middle" x="610" y="178">5</text><text class="dg-name" text-anchor="middle" x="610" y="134">Confrontare</text></g></a>
+<a href="#fase-6"><g class="dg-n"><circle class="dg-node s" cx="740" cy="172" r="24"></circle><text class="dg-num s" text-anchor="middle" x="740" y="178">6</text><text class="dg-name" text-anchor="middle" x="740" y="134">Validare</text></g></a>
+<a href="#fase-7"><g class="dg-n"><circle class="dg-node" cx="868" cy="172" r="24"></circle><text class="dg-num" text-anchor="middle" x="868" y="178">7</text><text class="dg-name" text-anchor="middle" x="868" y="134">Restituire</text></g></a>
+<a href="#fase-8"><g class="dg-n"><circle class="dg-node" cx="1028" cy="172" r="24"></circle><text class="dg-num" text-anchor="middle" x="1028" y="178">8</text><text class="dg-name" text-anchor="middle" x="1028" y="134">Restare in ascolto</text></g></a>
+</svg>
+<svg aria-labelledby="dg-title-v dg-desc" class="dg dg-v" role="img" viewbox="0 0 420 870">
+<title id="dg-title-v">Diagramma delle otto fasi del percorso</title>
+<defs><marker id="ah-v" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="6" refy="5" viewbox="0 0 10 10"><path class="dg-ret-head" d="M0,0 L10,5 L0,10 z"></path></marker>
+<marker id="as-v" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="dg-seq-head" d="M0,1 L9,5 L0,9"></path></marker>
+<clippath id="rb-v"><path d="M118.0,50.0 C118.0,165.0 52.0,165.0 52.0,280.0 C52.0,330.0 128.0,330.0 128.0,380.0 C128.0,430.0 78.0,430.0 78.0,480.0 C78.0,530.0 128.0,530.0 128.0,580.0 C128.0,715.0 44.0,715.0 44.0,850.0 L236.0,850.0 C236.0,715.0 152.0,715.0 152.0,580.0 C152.0,530.0 202.0,530.0 202.0,480.0 C202.0,430.0 152.0,430.0 152.0,380.0 C152.0,330.0 228.0,330.0 228.0,280.0 C228.0,165.0 162.0,165.0 162.0,50.0 Z"></path></clippath></defs>
+<rect class="dg-open" clip-path="url(#rb-v)" height="280" width="420" x="0" y="0"></rect>
+<rect class="dg-close" clip-path="url(#rb-v)" height="100" width="420" x="0" y="280"></rect>
+<rect class="dg-open" clip-path="url(#rb-v)" height="100" width="420" x="0" y="380"></rect>
+<rect class="dg-close" clip-path="url(#rb-v)" height="100" width="420" x="0" y="480"></rect>
+<rect class="dg-open" clip-path="url(#rb-v)" height="290" width="420" x="0" y="580"></rect>
+<path class="dg-edge" d="M118.0,50.0 C118.0,165.0 52.0,165.0 52.0,280.0 C52.0,330.0 128.0,330.0 128.0,380.0 C128.0,430.0 78.0,430.0 78.0,480.0 C78.0,530.0 128.0,530.0 128.0,580.0 C128.0,715.0 44.0,715.0 44.0,850.0"></path>
+<path class="dg-edge" d="M236.0,850.0 C236.0,715.0 152.0,715.0 152.0,580.0 C152.0,530.0 202.0,530.0 202.0,480.0 C202.0,430.0 152.0,430.0 152.0,380.0 C152.0,330.0 228.0,330.0 228.0,280.0 C228.0,165.0 162.0,165.0 162.0,50.0"></path>
+<path class="dg-edge" d="M118.0,50.0 L162.0,50.0"></path>
+<line class="dg-seq" marker-end="url(#as-v)" x1="140" x2="140" y1="108" y2="150"></line>
+<line class="dg-seq" marker-end="url(#as-v)" x1="140" x2="140" y1="208" y2="250"></line>
+<line class="dg-seq" marker-end="url(#as-v)" x1="140" x2="140" y1="308" y2="350"></line>
+<line class="dg-seq" marker-end="url(#as-v)" x1="140" x2="140" y1="408" y2="450"></line>
+<line class="dg-seq" marker-end="url(#as-v)" x1="140" x2="140" y1="508" y2="550"></line>
+<line class="dg-seq" marker-end="url(#as-v)" x1="140" x2="140" y1="608" y2="650"></line>
+<line class="dg-seq" marker-end="url(#as-v)" x1="140" x2="140" y1="708" y2="750"></line>
+<path class="dg-ret" d="M112,780 C64,780 64,180 104,180" marker-end="url(#ah-v)"></path>
+<g transform="translate(16,480.0) rotate(-90)"><rect class="dg-ret-bg" height="30" rx="15" width="500" x="-250" y="-15"></rect><text class="dg-ret-t v" text-anchor="middle" x="0" y="5">↻ Nuovi bisogni e contributi possono riaprire il ciclo di ascolto</text></g>
+<a href="#fase-1"><g class="dg-n"><circle class="dg-node" cx="140" cy="80" r="24"></circle><text class="dg-num" text-anchor="middle" x="140" y="86">1</text><text class="dg-grp" x="188" y="66">APERTURA</text><text class="dg-name" x="188" y="90">Mappare</text></g></a>
+<a href="#fase-2"><g class="dg-n"><circle class="dg-node" cx="140" cy="180" r="24"></circle><text class="dg-num" text-anchor="middle" x="140" y="186">2</text><text class="dg-name" x="188" y="186">Ascoltare</text></g></a>
+<a href="#fase-3"><g class="dg-n"><circle class="dg-node" cx="140" cy="280" r="24"></circle><text class="dg-num" text-anchor="middle" x="140" y="286">3</text><text class="dg-name" x="188" y="286">Far emergere</text></g></a>
+<a href="#fase-4"><g class="dg-n"><circle class="dg-node s" cx="140" cy="380" r="24"></circle><text class="dg-num s" text-anchor="middle" x="140" y="386">4</text><text class="dg-grp" x="188" y="366">SINTESI</text><text class="dg-name" x="188" y="390">Raggruppare e</text><text class="dg-name" x="188" y="413">sintetizzare</text></g></a>
+<a href="#fase-5"><g class="dg-n"><circle class="dg-node" cx="140" cy="480" r="24"></circle><text class="dg-num" text-anchor="middle" x="140" y="486">5</text><text class="dg-grp" x="188" y="450">CONFRONTO E</text><text class="dg-grp" x="188" y="466">CONSOLIDAMENTO</text><text class="dg-name" x="188" y="490">Confrontare</text></g></a>
+<a href="#fase-6"><g class="dg-n"><circle class="dg-node s" cx="140" cy="580" r="24"></circle><text class="dg-num s" text-anchor="middle" x="140" y="586">6</text><text class="dg-name" x="188" y="586">Validare</text></g></a>
+<a href="#fase-7"><g class="dg-n"><circle class="dg-node" cx="140" cy="680" r="24"></circle><text class="dg-num" text-anchor="middle" x="140" y="686">7</text><text class="dg-grp" x="188" y="650">RESTITUZIONE E</text><text class="dg-grp" x="188" y="666">ASCOLTO APERTO</text><text class="dg-name" x="188" y="690">Restituire</text></g></a>
+<a href="#fase-8"><g class="dg-n"><circle class="dg-node" cx="140" cy="780" r="24"></circle><text class="dg-num" text-anchor="middle" x="140" y="786">8</text><text class="dg-name" x="188" y="786">Restare in ascolto</text></g></a>
+</svg>
+<p class="sr" id="dg-desc">Otto fasi in sequenza. Le fasi da 1 a 3 aprono e raccolgono contributi. La fase 4 li sintetizza. Le fasi 5 e 6 confrontano e consolidano. Le fasi 7 e 8 restituiscono i risultati e rimangono in ascolto. Dalla fase 8 una freccia torna alla fase 2: nuovi bisogni e contributi possono riaprire il ciclo di ascolto.</p>
+<div aria-hidden="true" class="dg-legend">
+<span><svg height="20" viewbox="0 0 44 20" width="44"><path d="M2,8 C20,8 24,1 42,1 L42,19 C24,19 20,12 2,12 Z" fill="#18baa8" fill-opacity=".3" stroke="#18baa8" stroke-width="1.5"></path></svg>Apertura (divergenza)</span>
+<span><svg height="20" viewbox="0 0 44 20" width="44"><path d="M2,1 C20,1 24,8 42,8 L42,12 C24,12 20,19 2,19 Z" fill="#00756a" fill-opacity=".16" stroke="#18baa8" stroke-width="1.5"></path></svg>Convergenza (sintesi)</span>
+<span><svg height="22" viewbox="0 0 22 22" width="22"><circle cx="11" cy="11" fill="#1f4258" r="9"></circle></svg>Momento di sintesi</span>
+<span><svg height="20" viewbox="0 0 44 20" width="44"><path d="M40,4 C40,18 6,18 6,8" fill="none" stroke="#1f4258" stroke-linecap="round" stroke-width="3.5"></path><path d="M1,9 L6,2 L11,9 z" fill="#1f4258"></path></svg>Ritorno all'ascolto (dalla fase 8 alla fase 2)</span>
+</div>
+<div class="dg-groups"><div class=""><p class="fl" data-e="e12">Fasi 1–3</p><h3 data-e="e13">Apertura</h3><p data-e="e14">Mappare, Ascoltare, Far emergere: apertura e raccolta di una pluralità di attori, bisogni e contributi.</p></div><div class="syn"><p class="fl" data-e="e15">Fase 4</p><h3 data-e="e16">Sintesi</h3><p data-e="e17">Raggruppare e sintetizzare: organizzazione dei contributi in macro-temi e formulazione delle sfide territoriali.</p></div><div class="syn"><p class="fl" data-e="e18">Fasi 5–6</p><h3 data-e="e19">Confronto e consolidamento</h3><p data-e="e20">Confrontare, Validare: confronto tra le diverse prospettive e consolidamento delle sfide condivise.</p></div><div class=""><p class="fl" data-e="e21">Fasi 7–8</p><h3 data-e="e22">Restituzione e ascolto aperto</h3><p data-e="e23">Restituire, Restare in ascolto: comunicazione dei risultati e possibilità di raccogliere nuovi contributi.</p></div></div>
+</div>
+</div>
+</section><section class="band" id="origine">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow" data-e="e24">Da dove nasce</p>
+<h2 data-e="e25">Un modello nato da un processo reale</h2>
+<p class="lead" data-e="e26">Il modello nasce dall'analisi di un caso reale (use case): il processo di coinvolgimento in uno dei territori pilota del progetto, confrontato con le azioni svolte in altri territori pilota. L'analisi ha guardato che cosa ha funzionato e dove il processo si può rafforzare.</p>
+</div>
+<div class="two">
+<div class="card list-card">
+<h3 data-e="e27">Che cosa ha funzionato</h3>
+<ul class=""><li data-e="e28">Il dialogo con gli amministratori fin dall'inizio.</li><li data-e="e29">Una scaletta di intervista aperta e adattabile.</li><li data-e="e30">Il lavoro di gruppo con le personas e il controllo «chi manca?».</li><li data-e="e31">Gli amministratori in ascolto, senza giudizi.</li><li data-e="e32">Sfide scritte con parole semplici e concrete.</li><li data-e="e33">Lo stesso formato per pubblici diversi, con il riquadro «Che cosa manca?».</li><li data-e="e34">La legittimazione politica e un ruolo esplicito dell'ente promotore.</li><li data-e="e35">Gli esiti del questionario restituiti a chi ha risposto.</li><li data-e="e36">L'invito «Proponi la tua sfida» sulla piattaforma ufficiale del progetto.</li></ul>
+</div>
+<div class="card list-card">
+<h3 data-e="e37">Dove si può rafforzare</h3>
+<ul class=""><li data-e="e38">Raccogliere dagli stakeholder mappati suggerimenti su nuove voci da ascoltare; se non c'è tempo per sentirle subito, coinvolgerle nella fase 2.</li><li data-e="e39">Ascoltare i cittadini senza intermediari. Il digitale, per esempio una survey sul sito, può funzionare, ma non allo stesso modo in tutti i territori: usare anche gli spazi fisici.</li><li data-e="e40">Includere chi non può venire in presenza: oltre alla survey online, portare DigiVillae nei luoghi in cui le persone vivono e lavorano.</li><li data-e="e41">Coinvolgere diversi gruppi di cittadini nel proporre le sfide, non solo nel validarle.</li><li data-e="e42">Assicurarsi che la sintesi sia riconducibile alla raccolta dati: interviste, incontri e contributi dei cittadini.</li><li data-e="e43">Bilanciare non solo il voto, ma anche la rappresentanza dei territori e dei Comuni.</li><li data-e="e45">Portare la restituzione fuori dagli eventi.</li><li data-e="e46">Tenere aperto l'ascolto dopo la fine del progetto, non solo online ma anche negli spazi fisici.</li></ul>
+</div>
+</div>
+</div>
+</section><section class="band white" id="principi">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow" data-e="e49">Principi</p>
+<h2 data-e="e50">Cinque principi per tutto il percorso</h2>
+</div>
+<ol class="principles">
+<li><h3 data-e="e51">Ascoltare oltre le reti già attive</h3><p data-e="e52">Chi partecipa non dipende solo dai contatti di chi organizza. Si mappano gli attori e, invece di fissare quote, si garantiscono per ogni Comune campioni rappresentativi e voci diverse.</p></li>
+<li><h3 data-e="e53">Il digitale allarga, gli spazi fisici includono</h3><p data-e="e54">Il digitale raggiunge chi non può o non vuole andare agli incontri. Permette di esprimersi direttamente, senza intermediari. Gli spazi fisici restano essenziali per chi dal digitale resta escluso. Per questo ogni fase ha un canale digitale e uno non digitale.</p></li>
+<li><h3 data-e="e55">Ogni passaggio è tracciabile</h3><p data-e="e56">Ogni sfida riporta le sue fonti, i Comuni coinvolti e il livello di condivisibilità della sfida. I criteri della sintesi sono scritti prima.</p></li>
+<li><h3 data-e="e57">Restituire sempre</h3><p data-e="e58">Ogni fase dice ai partecipanti che cosa è emerso e che cosa ne è stato fatto.</p></li>
+<li><h3 data-e="e59">Il canale resta aperto</h3><p data-e="e60">Le persone possono segnalare nuovi bisogni anche dopo gli incontri e dopo la fine del progetto.</p></li>
+</ol>
+</div>
+</section><section class="band" id="funziona"><div class="wrap">
+<div class="section-head"><h2 data-e="e61">Come funziona il percorso</h2></div>
+<div class="how-grid">
+<p data-e="e62">Il metodo si articola in otto fasi, ciascuna associata a una domanda guida che aiuta a chiarire quale obiettivo affrontare e quali attività realizzare. Le fasi costituiscono le componenti essenziali del percorso: insieme accompagnano il processo dalla conoscenza del territorio alla definizione e alla restituzione delle sfide condivise.</p>
+<p data-e="e63">Le fasi sono collegate, ma non rigidamente sequenziali. Il percorso può richiedere di tornare su passaggi già affrontati, approfondire alcuni temi o integrare nuovi contributi. In particolare, la fase di mantenimento dello spazio di ascolto consente di raccogliere bisogni che possono riaprire il confronto e alimentare una nuova fase di ascolto.</p>
+<p data-e="e64">La struttura del metodo resta, mentre le modalità operative possono cambiare. In base alle caratteristiche del territorio, al numero di soggetti coinvolti e alle risorse disponibili, strumenti e attività possono essere adattati, combinati o semplificati. È importante mantenere la funzione di ciascuna fase, scegliendo le modalità più adatte per realizzarla.</p>
+<p data-e="e65">Il percorso si conclude con la definizione di un insieme di sfide territoriali condivise, costruite a partire da contributi diversi e rese leggibili attraverso un processo di sintesi e confronto. Non prescrive le soluzioni da adottare: crea una base comune da cui territori, comunità e istituzioni possono eventualmente sviluppare successive iniziative.</p>
+</div></div></section><section class="band white" id="fasi">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow" data-e="e89">Le 8 fasi</p>
+<h2 data-e="e90">Una scheda per ogni fase</h2>
+<p class="lead" data-e="e91">Tutte le schede presentano la stessa struttura; domande guida e checklist sono un punto di partenza da integrare e adattare ai singoli territori.</p>
+</div>
+<nav aria-label="Vai a una fase" class="phase-nav"><a href="#fase-1">1 · Mappare</a><a href="#fase-2">2 · Ascoltare</a><a href="#fase-3">3 · Far emergere</a><a href="#fase-4">4 · Raggruppare e sintetizzare</a><a href="#fase-5">5 · Confrontare</a><a href="#fase-6">6 · Validare</a><a href="#fase-7">7 · Restituire</a><a href="#fase-8">8 · Restare in ascolto</a></nav>
+<article aria-labelledby="fase-1-t" class="fase card" id="fase-1">
+<header class="fase-head">
+<span aria-hidden="true" class="fnum">1</span>
+<div>
+<p class="eyebrow" data-e="e1001">Fase 1 di 8</p>
+<h3 data-e="e1002" id="fase-1-t">Mappare</h3>
+<p class="fobj" data-e="e1003"><b>Obiettivo:</b> Decidere chi ascoltare, in modo esplicito e bilanciato tra Comuni e tipi di attori.</p>
+</div>
+</header>
+<div class="fase-grid">
+<div class="blk"><h4 data-e="e1004">Chi è coinvolto</h4><ul class=""><li data-e="e1005">Guidano la fase: ente promotore e partner di progetto.</li><li data-e="e1006">Partecipano: gli amministratori locali, che indicano gli attori da coinvolgere.</li><li data-e="e1007">Più avanti: ogni persona intervistata potrà suggerire altri attori (fase 2).</li></ul></div>
+<div class="blk"><h4 data-e="e1008">Domande guida</h4><ul class="qs"><li data-e="e1009">Ogni Comune è rappresentato?</li><li data-e="e1010">Quali tipi di attori mancano nella mappa?</li><li data-e="e1011">Quali voci rischiano di restare invisibili?</li><li data-e="e1012">Quali fattori sociali, tecnologici, economici, ambientali, politici e di valore pesano sul territorio?</li></ul></div>
+<div class="blk wide"><h4 data-e="e1013">Passi principali</h4><ol class="steps"><li data-e="e1014">Incontrare gli amministratori locali e scrivere un verbale degli incontri. Metodi possibili: intervista semi-strutturata o etnografica, focus group.</li><li data-e="e1015">Costruire insieme a loro la mappa degli attori. Metodi possibili: actant mapping, matrice potere-interesse, analisi STEEP-V.</li><li data-e="e1016">Garantire per ogni Comune un campione rappresentativo e voci diverse, tra tutti i tipi di attori.</li><li data-e="e1017">Nominare il referente locale.</li></ol></div>
+<div class="blk wide">
+<h4 data-e="e1019">Affondo sulle metodologie</h4>
+<ul class="mlist"><li data-e="e1020"><b>Intervista etnografica:</b> Conversazione aperta con domande descrittive («mi racconta come…»), strutturali e di contrasto, per capire il territorio con le parole di chi lo vive.</li><li data-e="e1021"><b>Focus group:</b> Discussione guidata con un piccolo gruppo (6-10 persone) su un tema preciso. Fa emergere punti di vista diversi in poco tempo.</li><li data-e="e1023"><b>Mappa degli attori (actant mapping):</b> Si elencano gli attori del territorio, anche non umani (una strada, un servizio, un bando), e per ognuno si scrive cosa vuole, di cosa ha bisogno e cosa teme. La mappatura degli stakeholder può esserne una parte, tuttavia esistono anche soggetti influenti che non hanno interessi diretti in una specifica iniziativa, quindi il termine più inclusivo è attori o, in senso ancora più ampio: actants.</li><li data-e="e1024"><b>Power mapping:</b> Analizza chi ha accesso alle risorse e chi decide, chi è escluso e perché. Contiene giudizi sugli attori: resta interno al team.</li><li data-e="e1025"><b>Matrice potere-interesse:</b> Gli attori si collocano su due assi (potere e interesse) per decidere come coinvolgerli all'interno delle varie fasi dell'iniziativa. Va usata insieme alla domanda «chi manca?», perché da sola favorisce chi ha già potere.</li><li data-e="e1026"><b>STEEP-V:</b> Elenco dei fattori sociali, tecnologici, economici, ambientali, politici e di valore che influenzano il territorio. Aiuta a non dimenticare temi e attori (una versione semplificata si chiama PEST).</li></ul>
+<div class="tscroll"><table class="meth-t"><thead><tr><th data-e="e1039" scope="col">Metodologia</th><th scope="col"><span class="tag pres">Non digitale</span></th><th scope="col"><span class="tag dig">Digitale</span></th></tr></thead><tbody><tr><th data-e="e1027" scope="row">Intervista etnografica, focus group</th><td data-e="e1028">Traccia stampata, appunti, registrazione solo con consenso</td><td data-e="e1029">Videochiamata: Jitsi (open source; su meet.jit.si i dati passano dal server di 8x8, meglio un server europeo)<br>piattaforma di videocall già usata dall'ente promotore<br>piattaforma di data collection istantanea come Mentimeter, Slido o Particify<br>piattaforma di trascrizione open source e gratuita con alcune funzionalità offline come Vibe Transcribe</td></tr><tr><th data-e="e1033" scope="row">Actant mapping, matrice potere-interesse, STEEP-V</th><td data-e="e1034">Cartellone e post-it di colori diversi</td><td data-e="e1035">Miro (dati in UE anche nel piano gratuito; progetti collaborativi solo a pagamento)<br>Mural (dati in UE solo nel piano Enterprise)<br>Padlet (gratuito)<br>Kumu (se i dati raccolti possono essere condivisi con la community della piattaforma, altrimenti serve il piano a pagamento)</td></tr><tr><th data-e="e1036" scope="row">Power mapping</th><td data-e="e1037">Cartellone e post-it di colori diversi</td><td data-e="e1038">Miro (dati in UE anche nel piano gratuito; progetti collaborativi solo a pagamento)<br>Mural (dati in UE solo nel piano Enterprise)<br>Padlet (gratuito)</td></tr></tbody></table></div>
+</div>
+</div>
+<div class="quad">
+<div><h4 data-e="e1040">Output</h4><ul class="olist"><li data-e="e1041">Mappa degli attori</li><li data-e="e1042">Elenco degli attori, con un campione rappresentativo per ogni Comune</li><li data-e="e1043">Verbale degli incontri con gli amministratori</li></ul></div>
+<div><h4 data-e="e1044">Restituzione</h4><p data-e="e1045">L'elenco degli attori viene condiviso con gli amministratori.</p></div>
+<div><h4 data-e="e1046">Che cosa evita</h4><p data-e="e1047">Ascoltare solo chi è già in rete.</p></div>
+<div><h4 data-e="e1048">Buona pratica da mantenere</h4><p data-e="e1049">Il dialogo con gli amministratori fin dall'inizio.</p></div>
+</div>
+<div class="blk"><h4 data-e="e1056">Checklist finale</h4><ul class="check"><li><label><input id="c1-0" type="checkbox"/> <span data-e="e1050">Il verbale degli incontri con gli amministratori è scritto.</span></label></li><li><label><input id="c1-1" type="checkbox"/> <span data-e="e1051">La mappa degli attori è pronta.</span></label></li><li><label><input id="c1-2" type="checkbox"/> <span data-e="e1052">Ogni Comune ha un campione rappresentativo e voci diverse.</span></label></li><li><label><input id="c1-3" type="checkbox"/> <span data-e="e1053">Il referente locale è nominato.</span></label></li><li><label><input id="c1-5" type="checkbox"/> <span data-e="e1055">L'elenco degli attori è condiviso con gli amministratori.</span></label></li></ul></div>
+<div class="blk wide fonti"><h4 data-e="e1057">Fonti</h4><p class="fsrc-label" data-e="e1058">Metodi:</p><div class="fsrc-groups"><div><p class="fsrc-m" data-e="e1059">Intervista etnografica:</p><ul class="fsrc-list"><li data-e="e1060">Utah State University Libraries, Interview Techniques – Guide to Oral History Interviews and Qualitative Fieldwork</li><li data-e="e1061">Spradley, J. P. (2016 [1979]), The Ethnographic Interview, Waveland Press, Long Grove (IL), ristampa</li></ul></div><div><p class="fsrc-m" data-e="e1062">Focus group:</p><ul class="fsrc-list"><li data-e="e1063">Innovations for Poverty Action (IPA), Conducting Focus Groups, guida in PDF, versione 1.0</li></ul></div><div><p class="fsrc-m" data-e="e1066">Mappa degli attori (actant mapping):</p><ul class="fsrc-list"><li data-e="e1067">Gopal, S., &amp; Clarke, T. (2015), Guide to Actor Mapping, FSG</li><li data-e="e1068">Lezaun, J. (2017), Actor-Network Theory, in C. Benzecry, M. Krause &amp; I. Reed (a cura di), Social Theory Now, University of Chicago Press, pp. 305–337</li><li data-e="e1069">Latour, B. (1992), Where are the missing masses? The sociology of a few mundane artifacts, in W. Bijker &amp; J. Law (a cura di), Shaping Technology/Building Society, MIT Press, pp. 225–259</li></ul></div><div><p class="fsrc-m" data-e="e1070">Power mapping:</p><ul class="fsrc-list"><li data-e="e1071">Harvard Business School Online, Power Mapping: What It Is &amp; How to Use It</li><li data-e="e1072">Gaventa, J. (2006), Finding the Spaces for Change: A Power Analysis, IDS Bulletin, 37(6), pp. 23–33</li></ul></div><div><p class="fsrc-m" data-e="e1073">Matrice potere-interesse:</p><ul class="fsrc-list"><li data-e="e1074">Space Strategies, Stakeholder Mapping Analysis</li></ul></div><div><p class="fsrc-m" data-e="e1075">STEEP-V:</p><ul class="fsrc-list"><li data-e="e1076">Szigeti, H., Messaadia, M., Majumdar, A., &amp; Eynard, B. (2011), STEEP analysis as a tool for building technology roadmaps, eChallenges e-2011 Conference, Firenze</li><li data-e="e1077">CIPD, PESTLE analysis, scheda informativa</li></ul></div></div><p class="fsrc-label" data-e="e1078">Strumenti digitali:</p><ul class="fsrc-list"><li data-e="e1079">Pagine ufficiali di Jitsi, Google Forms, Miro, Mural, Kumu, Mentimeter, Slido, Particify e Vibe Transcribe</li></ul></div>
+<p class="back" data-e="e1080"><a href="#metodo">↑ Torna al percorso</a></p>
+</article>
+<article aria-labelledby="fase-2-t" class="fase card" id="fase-2">
+<header class="fase-head">
+<span aria-hidden="true" class="fnum">2</span>
+<div>
+<p class="eyebrow" data-e="e1081">Fase 2 di 8</p>
+<h3 data-e="e1082" id="fase-2-t">Ascoltare</h3>
+<p class="fobj" data-e="e1083"><b>Obiettivo:</b> Raccogliere bisogni, risorse e sfide da tutte le voci, anche da chi non va agli incontri.</p>
+</div>
+</header>
+<div class="fase-grid">
+<div class="blk"><h4 data-e="e1084">Chi è coinvolto</h4><ul class=""><li data-e="e1085">Guidano la fase: ente promotore, facilitatori e referente locale.</li><li data-e="e1086">Partecipano: gli attori scelti nella fase 1 e i cittadini.</li><li data-e="e1087">Chi non può venire in presenza partecipa a distanza.</li></ul></div>
+<div class="blk"><h4 data-e="e1088">Domande guida</h4><ul class="qs"><li data-e="e1089">Quali bisogni non trovano oggi una risposta nel territorio?</li><li data-e="e1090">Quali risorse ed esperienze sono sottovalutate?</li><li data-e="e1091">Quali sfide, se non affrontate, peggiorano la qualità della vita?</li><li data-e="e1092">Questa sfida riguarda solo un Comune o più Comuni?</li><li data-e="e1093">Chi altro dovremmo ascoltare?</li></ul></div>
+<div class="blk wide"><h4 data-e="e1094">Passi principali</h4><ol class="steps"><li data-e="e1095">Organizzare un kick-off pubblico e aperto a tutti.</li><li data-e="e1096">Svolgere le interviste agli attori. Metodi possibili: intervista semi-strutturata con scaletta aperta, scheda delle 5+5 domande usata come traccia.</li><li data-e="e1097">Incontrare le persone nei luoghi che già frequentano (mercato, circoli, sportelli, piazze). Metodi possibili: punto di ascolto in piazza, World Café.</li><li data-e="e1098">Raccogliere opinioni anonime durante gli incontri. Metodo possibile: sondaggio dal vivo con domande aperte.</li><li data-e="e1099">Prevedere un momento di ascolto supplementare per intercettare chi non è stato raggiunto.</li></ol></div>
+<div class="blk wide">
+<h4 data-e="e1100">Affondo sulle metodologie</h4>
+<ul class="mlist"><li data-e="e1101"><b>Kick-off pubblico:</b> Evento ufficiale di avvio, con gli amministratori presenti. Rende il percorso visibile e crea un impegno comune davanti al territorio.</li><li data-e="e1102"><b>Intervista semi-strutturata con scaletta aperta:</b> Poche domande fisse uguali per tutti, più domande adattate alla persona. Rende le interviste confrontabili senza chiudere l'ascolto.</li><li data-e="e1022"><b>Scheda delle 5+5 domande:</b> Due schede compilate durante un incontro di gruppo, poi discusse in plenaria: cosa, chi, perché, dove, quando; e cosa c'è già, cosa manca, cosa succederebbe se, cosa ci motiva, cosa potrebbe già funzionare. Le stesse domande possono fare da traccia per un'intervista.</li><li data-e="e1103"><b>Punto di ascolto in piazza:</b> Un piccolo spazio temporaneo nei luoghi di passaggio, dove fermarsi a parlare o lasciare un'idea. Raggiunge chi non andrebbe mai a un'assemblea.</li><li data-e="e1104"><b>World Café:</b> Piccoli tavoli di conversazione su domande diverse; i partecipanti cambiano tavolo a ogni giro e un «padrone di casa» riassume ai nuovi arrivati. Funziona anche con molte persone.</li><li data-e="e1105"><b>Sondaggio dal vivo:</b> Domande proiettate a cui si risponde in forma anonima; i risultati appaiono aggregati. Permette di esprimersi anche a chi non parla in pubblico. Meglio con domande aperte.</li></ul>
+<div class="tscroll"><table class="meth-t"><thead><tr><th data-e="e1118" scope="col">Metodologia</th><th scope="col"><span class="tag pres">Non digitale</span></th><th scope="col"><span class="tag dig">Digitale</span></th></tr></thead><tbody><tr><th data-e="e1106" scope="row">Kick-off pubblico</th><td data-e="e1107">Evento dal vivo con domande dal pubblico</td><td data-e="e1108">Evento online o pillole di comunicazione pre-registrate e distribuite sui canali degli enti promotori per raggiungere i cittadini e promuovere eventuali appuntamenti di co-design</td></tr><tr><th data-e="e1109" scope="row">Intervista semi-strutturata</th><td data-e="e1110">Traccia stampata, appunti</td><td data-e="e1111">Jitsi (server europeo)<br>piattaforma già usata dall'ente<br>piattaforma di trascrizione open source e gratuita con alcune funzionalità offline come Vibe Transcribe</td></tr><tr><th data-e="e1030" scope="row">Scheda 5+5 domande</th><td data-e="e1031">Schede stampate come descritto nelle fonti</td><td data-e="e1032">Modulo: KoboToolbox (server UE)<br>Piattaforma già in uso dall'ente promotore</td></tr><tr><th data-e="e1112" scope="row">Punto di ascolto, World Café</th><td data-e="e1113">Tavoli, tovaglie di carta, post-it</td><td data-e="e1114">Strumenti digitali di mappatura possono servire se le community da raggiungere sono lontane fisicamente tra loro, ma per questa metodologia si rischia di perdere la dimensione informale</td></tr><tr><th data-e="e1115" scope="row">Sondaggio dal vivo</th><td data-e="e1116">Cartoncini colorati o bollini contati insieme</td><td data-e="e1117">Particify (gratuito, open source, server in Germania, si entra con un codice)<br>Mentimeter<br>Slido</td></tr></tbody></table></div>
+</div>
+</div>
+<div class="quad">
+<div><h4 data-e="e1119">Output</h4><ul class="olist"><li data-e="e1120">Verbali confrontabili, con Comuni e scala (livello di condivisibilità) di ogni sfida</li><li data-e="e1121">Risultati aggregati dei sondaggi</li><li data-e="e1122">Elenco aggiornato degli attori</li></ul></div>
+<div><h4 data-e="e1123">Restituzione</h4><p data-e="e1124">Una breve sintesi pubblica dei temi emersi.</p></div>
+<div><h4 data-e="e1125">Che cosa evita</h4><p data-e="e1126">Ascoltare i cittadini solo tramite intermediari; escludere chi non può venire in presenza.</p></div>
+<div><h4 data-e="e1127">Buona pratica da mantenere</h4><p data-e="e1128">Una scaletta aperta e adattabile, uguale nelle domande di base.</p></div>
+</div>
+<div class="blk"><h4 data-e="e1134">Checklist finale</h4><ul class="check"><li><label><input id="c2-0" type="checkbox"/> <span data-e="e1129">Il kick-off è avvenuto ed era aperto a tutti.</span></label></li><li><label><input id="c2-1" type="checkbox"/> <span data-e="e1130">Le interviste hanno registrato Comuni e scala (livello di condivisibilità) di ogni sfida.</span></label></li><li><label><input id="c2-2" type="checkbox"/> <span data-e="e1131">Almeno un incontro si è svolto in un luogo già frequentato.</span></label></li><li><label><input id="c2-3" type="checkbox"/> <span data-e="e1132">Chi non poteva venire ha avuto un'alternativa a distanza.</span></label></li><li><label><input id="c2-4" type="checkbox"/> <span data-e="e1133">L'elenco degli attori è aggiornato con i nuovi nomi suggeriti.</span></label></li></ul></div>
+<div class="blk wide fonti"><h4 data-e="e1135">Fonti</h4><p class="fsrc-label" data-e="e1136">Metodi:</p><div class="fsrc-groups"><div><p class="fsrc-m" data-e="e1137">Kick-off pubblico:</p><ul class="fsrc-list"><li data-e="e1138">Hanninger, L.-M., Laxa, J., &amp; Ahrens, D. (2021), A roadmap to becoming a smart village: Experiences from living labs in rural Bavaria, JeDEM, 13(2), pp. 89–109, p. 101</li></ul></div><div><p class="fsrc-m" data-e="e1139">Intervista semi-strutturata con scaletta aperta:</p><ul class="fsrc-list"><li data-e="e1140">Vedi <a href="#fase-1">scheda 1</a></li></ul></div><div><p class="fsrc-m" data-e="e1064">Scheda delle 5+5 domande:</p><ul class="fsrc-list"><li data-e="e1065">Di Napoli &amp; Ricciardi (2022), Guida metodologica Smart Village, Rete Rurale Nazionale, p. 24</li></ul></div><div><p class="fsrc-m" data-e="e1141">World Café:</p><ul class="fsrc-list"><li data-e="e1142">The World Café, World Café Method</li></ul></div><div><p class="fsrc-m" data-e="e1143">Sondaggio dal vivo:</p><ul class="fsrc-list"><li data-e="e1144">Vedi <a href="#fase-1">scheda 1</a></li></ul></div></div><p class="fsrc-label" data-e="e1145">Strumenti digitali:</p><ul class="fsrc-list"><li data-e="e1146">Pagine ufficiali di Jitsi, KoboToolbox, Particify, Mentimeter, Slido e Vibe Transcribe</li></ul></div>
+<p class="back" data-e="e1147"><a href="#metodo">↑ Torna al percorso</a></p>
+</article>
+<article aria-labelledby="fase-3-t" class="fase card" id="fase-3">
+<header class="fase-head">
+<span aria-hidden="true" class="fnum">3</span>
+<div>
+<p class="eyebrow" data-e="e1148">Fase 3 di 8</p>
+<h3 data-e="e1149" id="fase-3-t">Far emergere</h3>
+<p class="fobj" data-e="e1150"><b>Obiettivo:</b> Far proporre sfide a gruppi di cittadini che fino a quel momento non erano ancora stati ascoltati, non solo farle validare. Potrebbero essere gli studenti, le associazioni o altri gruppi con peso significativo sul territorio.</p>
+</div>
+</header>
+<div class="fase-grid">
+<div class="blk"><h4 data-e="e1151">Chi è coinvolto</h4><ul class=""><li data-e="e1152">Guidano la fase: facilitatori.</li><li data-e="e1153">Partecipano: cittadini in gruppi di lavoro aperti.</li><li data-e="e1154">Ascoltano: gli amministratori, senza giudizi di fattibilità.</li></ul></div>
+<div class="blk"><h4 data-e="e1155">Domande guida</h4><ul class="qs"><li data-e="e1156">Che territorio vorremmo tra dieci anni?</li><li data-e="e1157">Cosa c'è già oggi che va in quella direzione?</li><li data-e="e1158">Chi manca in questa stanza, e cosa direbbe?</li><li data-e="e1159">Quali problemi condividiamo con i paesi vicini?</li></ul></div>
+<div class="blk wide"><h4 data-e="e1160">Passi principali</h4><ol class="steps"><li data-e="e1161">Preparare materiali che lasciano spazio a sfide nuove.</li><li data-e="e1162">Lavorare sulle persone del territorio. Metodi possibili: personas con il controllo «chi manca?», empathy maps.</li><li data-e="e1163">Immaginare il futuro e risalire alle azioni. Metodi possibili: Three Horizons, backcasting.</li><li data-e="e1164">Tenere aperti i contributi dopo l'incontro.</li></ol></div>
+<div class="blk wide">
+<h4 data-e="e1165">Affondo sulle metodologie</h4>
+<ul class="mlist"><li data-e="e1166"><b>Personas ed empathy map:</b> Ogni partecipante inventa una persona del territorio; poi il gruppo controlla chi non è rappresentato (anziani, chi arriva da fuori) e qualcuno crea anche le loro schede, immaginando cosa potrebbero pensare o dire.</li><li data-e="e1167"><b>Three Horizons:</b> Tre linee su un grafico: il presente che perde forza, il futuro desiderato e le innovazioni di transizione. Aiuta a trovare nel presente i «germogli» del futuro e cosa mantenere.</li><li data-e="e1168"><b>Context map:</b> Matrice con le componenti del territorio (servizi, persone, governance, ambiente…) su cui si attaccano post-it di colori diversi: azioni, attori, risorse, vincoli.</li></ul>
+<div class="tscroll"><table class="meth-t"><thead><tr><th data-e="e1178" scope="col">Metodologia</th><th scope="col"><span class="tag pres">Non digitale</span></th><th scope="col"><span class="tag dig">Digitale</span></th></tr></thead><tbody><tr><th data-e="e1169" scope="row">Personas, empathy map</th><td data-e="e1170">Schede personaggio, carte stampate dei segnali</td><td data-e="e1171">Padlet<br>Miro</td></tr><tr><th data-e="e1172" scope="row">Three Horizons, Context map</th><td data-e="e1173">Cartellone con la matrice, post-it colorati</td><td data-e="e1174">Miro<br>Mural<br>Padlet</td></tr><tr><th data-e="e1175" scope="row">Contributi dopo l'incontro</th><td data-e="e1176">Cartellone appeso in un luogo pubblico</td><td data-e="e1177">Questionario online con KoboToolbox o con strumento già in uso dall'ente promotore</td></tr></tbody></table></div>
+</div>
+</div>
+<div class="quad">
+<div><h4 data-e="e1179">Output</h4><p data-e="e1180">Sfide e interventi proposti da gruppi di cittadini, con le loro ragioni.</p></div>
+<div><h4 data-e="e1181">Restituzione</h4><p data-e="e1182">Presentazione finale di ogni gruppo agli amministratori e una restituzione scritta ai partecipanti.</p></div>
+<div><h4 data-e="e1183">Che cosa evita</h4><p data-e="e1184">Coinvolgere specifici gruppi solo per validare sfide già scritte.</p></div>
+<div><h4 data-e="e1185">Buona pratica da mantenere</h4><p data-e="e1186">Lavoro di gruppo senza contributi individuali obbligatori; amministratori in ascolto.</p></div>
+</div>
+<div class="blk"><h4 data-e="e1192">Checklist finale</h4><ul class="check"><li><label><input id="c3-0" type="checkbox"/> <span data-e="e1187">I materiali permettono di proporre sfide nuove.</span></label></li><li><label><input id="c3-1" type="checkbox"/> <span data-e="e1188">Il controllo «chi manca?» è stato fatto.</span></label></li><li><label><input id="c3-2" type="checkbox"/> <span data-e="e1189">Ogni gruppo ha presentato le sue proposte.</span></label></li><li><label><input id="c3-3" type="checkbox"/> <span data-e="e1190">La lavagna per i contributi successivi è aperta.</span></label></li><li><label><input id="c3-4" type="checkbox"/> <span data-e="e1191">La restituzione scritta è stata inviata.</span></label></li></ul></div>
+<div class="blk wide fonti"><h4 data-e="e1193">Fonti</h4><p class="fsrc-label" data-e="e1194">Metodi:</p><div class="fsrc-groups"><div><p class="fsrc-m" data-e="e1195">Personas ed empathy map:</p><ul class="fsrc-list"><li data-e="e1196">UX Design Institute, What is an empathy map and how do you create one?</li></ul></div><div><p class="fsrc-m" data-e="e1197">Three Horizons:</p><ul class="fsrc-list"><li data-e="e1198">ITCILO, Foresight – 3 Horizons, materiale formativo in PDF</li><li data-e="e1199">Futures4Europe, Youth4Foresight Toolkit</li><li data-e="e1200">Sharpe, B., Hodgson, A., Leicester, G., Lyon, A., &amp; Fazey, I. (2016), Three horizons: A pathways practice for transformation, Ecology and Society, 21(2), 47</li></ul></div><div><p class="fsrc-m" data-e="e1201">Context map:</p><ul class="fsrc-list"><li data-e="e1202">Design Thinking SocialUP, Context Map, toolkit online</li></ul></div></div><p class="fsrc-label" data-e="e1203">Strumenti digitali:</p><ul class="fsrc-list"><li data-e="e1204">Pagine ufficiali di Padlet, Miro, Mural e KoboToolbox</li></ul></div>
+<p class="back" data-e="e1205"><a href="#metodo">↑ Torna al percorso</a></p>
+</article>
+<article aria-labelledby="fase-4-t" class="fase card" id="fase-4">
+<header class="fase-head">
+<span aria-hidden="true" class="fnum">4</span>
+<div>
+<p class="eyebrow" data-e="e1206">Fase 4 di 8</p>
+<h3 data-e="e1207" id="fase-4-t">Raggruppare e sintetizzare</h3>
+<p class="fobj" data-e="e1208"><b>Obiettivo:</b> Trasformare i bisogni raccolti in sfide, in modo che chiunque possa ricostruire il percorso.</p>
+</div>
+</header>
+<div class="fase-grid">
+<div class="blk"><h4 data-e="e1209">Chi è coinvolto</h4><ul class=""><li data-e="e1210">Guidano la fase: partner del consorzio.</li><li data-e="e1211">Controlla: una o più persone esterne al processo.</li></ul></div>
+<div class="blk"><h4 data-e="e1212">Domande guida</h4><ul class="qs"><li data-e="e1213">Con quali criteri raggruppiamo i bisogni?</li><li data-e="e1214">Ogni sfida dice da quali fonti, Comuni e pubblici viene?</li><li data-e="e1215">Quali temi scomodi rischiamo di lasciare fuori?</li></ul></div>
+<div class="blk wide"><h4 data-e="e1216">Passi principali</h4><ol class="steps"><li data-e="e1217">Scrivere i criteri di raggruppamento prima di iniziare.</li><li data-e="e1218">Leggere e codificare verbali e contributi. Metodo possibile: codifica qualitativa.</li><li data-e="e1219">Raggruppare i temi in sfide. Metodi possibili: clustering, sensemaking.</li><li data-e="e1220">Compilare una scheda tracciabile per ogni sfida.</li><li data-e="e1221">Far visionare la sintesi da una persona esterna, per verificare che i raggruppamenti siano coerenti con i criteri iniziali.</li></ol></div>
+<div class="blk wide">
+<h4 data-e="e1222">Affondo sulle metodologie</h4>
+<ul class="mlist"><li data-e="e1223"><b>Codifica qualitativa:</b> Si leggono i testi e si assegnano etichette (codici) alle frasi importanti; poi si contano e si confrontano.</li><li data-e="e1224"><b>Clustering:</b> I codici o le frasi si raggruppano per somiglianza su una parete o una lavagna, finché emergono i temi.</li><li data-e="e1225"><b>Sensemaking:</b> Il passaggio dai dati ai temi e alle intuizioni: organizzare, trovare schemi, formulare le sfide.</li><li data-e="e1226"><b>Scheda sfida tracciabile:</b> Per ogni sfida: fonti, scala (livello di condivisibilità: locale, più Comuni, tutto il territorio) e sostegno da parte di ogni pubblico.</li></ul>
+<div class="tscroll"><table class="meth-t"><thead><tr><th data-e="e1236" scope="col">Metodologia</th><th scope="col"><span class="tag pres">Non digitale</span></th><th scope="col"><span class="tag dig">Digitale</span></th></tr></thead><tbody><tr><th data-e="e1227" scope="row">Codifica qualitativa</th><td data-e="e1228">Testi stampati, evidenziatori di colori diversi</td><td data-e="e1229">Taguette (gratuito, open source, versione da installare che funziona offline)<br>QualCoder (gratuito, open source, versione da installare che funziona offline)</td></tr><tr><th data-e="e1230" scope="row">Clustering, sensemaking</th><td data-e="e1231">Parete con post-it</td><td data-e="e1232">Miro<br>Mural</td></tr><tr><th data-e="e1233" scope="row">Scheda sfida tracciabile</th><td data-e="e1234">Modello stampato (<a href="#modello-scheda">vedi il template</a>)</td><td data-e="e1235">—</td></tr></tbody></table></div>
+</div>
+</div>
+<div class="quad">
+<div><h4 data-e="e1237">Output</h4><ul class="olist"><li data-e="e1238">Schede sfida tracciabili</li><li data-e="e1239">Elenco dei temi controversi, lasciati visibili</li></ul></div>
+<div><h4 data-e="e1240">Restituzione</h4><p data-e="e1241">Le schede vengono condivise con i partner locali.</p></div>
+<div><h4 data-e="e1242">Che cosa evita</h4><p data-e="e1243">Una sintesi che non si può ricostruire.</p></div>
+<div><h4 data-e="e1244">Buona pratica da mantenere</h4><p data-e="e1245">Sfide scritte con parole semplici e concrete.</p></div>
+</div>
+<div class="blk"><h4 data-e="e1250">Checklist finale</h4><ul class="check"><li><label><input id="c4-0" type="checkbox"/> <span data-e="e1246">I criteri di raggruppamento sono scritti.</span></label></li><li><label><input id="c4-1" type="checkbox"/> <span data-e="e1247">Ogni sfida ha la sua scheda tracciabile.</span></label></li><li><label><input id="c4-2" type="checkbox"/> <span data-e="e1248">I temi controversi sono elencati.</span></label></li><li><label><input id="c4-3" type="checkbox"/> <span data-e="e1249">La revisione esterna è fatta.</span></label></li></ul></div>
+<div class="blk wide fonti"><h4 data-e="e1251">Fonti</h4><p class="fsrc-label" data-e="e1252">Metodi:</p><div class="fsrc-groups"><div><p class="fsrc-m" data-e="e1253">Codifica qualitativa:</p><ul class="fsrc-list"><li data-e="e1254">Brailas, A., Tragou, E., &amp; Papachristopoulos, K. (2023), Introduction to Qualitative Data Analysis and Coding with QualCoder, American Journal of Qualitative Research, 7(3), pp. 19–31</li><li data-e="e1255">Di Napoli &amp; Ricciardi (2022), Guida metodologica Smart Village, Rete Rurale Nazionale, p. 47</li></ul></div><div><p class="fsrc-m" data-e="e1256">Sensemaking:</p><ul class="fsrc-list"><li data-e="e1257">Chicago Public Schools, Sense Making, Community Toolkit</li></ul></div></div><p class="fsrc-label" data-e="e1258">Strumenti digitali:</p><ul class="fsrc-list"><li data-e="e1259">FAQ di Taguette, pagina ufficiale di QualCoder, pagine ufficiali di Miro e Mural</li></ul></div>
+<p class="back" data-e="e1260"><a href="#metodo">↑ Torna al percorso</a></p>
+</article>
+<article aria-labelledby="fase-5-t" class="fase card" id="fase-5">
+<header class="fase-head">
+<span aria-hidden="true" class="fnum">5</span>
+<div>
+<p class="eyebrow" data-e="e1261">Fase 5 di 8</p>
+<h3 data-e="e1262" id="fase-5-t">Confrontare</h3>
+<p class="fobj" data-e="e1263"><b>Obiettivo:</b> Mettere a confronto le priorità dei diversi pubblici e dei diversi Comuni.</p>
+</div>
+</header>
+<div class="fase-grid">
+<div class="blk"><h4 data-e="e1264">Chi è coinvolto</h4><ul class=""><li data-e="e1265">Guidano la fase: facilitatori.</li><li data-e="e1266">Partecipano: attori intervistati, gruppi di cittadini e amministratori, in incontri separati o comuni.</li></ul></div>
+<div class="blk"><h4 data-e="e1267">Domande guida</h4><ul class="qs"><li data-e="e1268">Su quali sfide c'è maggiore consenso tra pubblici diversi?</li><li data-e="e1513">Dove emergono invece divergenze?</li><li data-e="e1514">Le sfide individuate sono riconosciute dagli stakeholder del territorio?</li><li data-e="e1269">Le priorità cambiano da un Comune all'altro?</li><li data-e="e1270">Un Comune o un pubblico pesa più degli altri?</li></ul></div>
+<div class="blk wide"><h4 data-e="e1271">Passi principali</h4><ol class="steps"><li data-e="e1272">Mostrare le priorità di ogni pubblico una accanto all'altra.</li><li data-e="e1273">Votare le priorità. Metodi possibili: voto con pallini, confronto a coppie (modello «totocalcio»).</li><li data-e="e1274">Cercare i punti di accordo tra gruppi. Metodo possibile: voto su affermazioni (d'accordo / in disaccordo).</li><li data-e="e1275">Lasciare spazio a ciò che manca.</li></ol></div>
+<div class="blk wide">
+<h4 data-e="e1276">Affondo sulle metodologie</h4>
+<ul class="mlist"><li data-e="e1277"><b>Voto con pallini:</b> Ogni partecipante distribuisce un numero fisso di pallini sulle sfide. Con un colore per Comune si vede subito se un Comune pesa troppo.</li><li data-e="e1515"><b>Confronto a coppie (modello «totocalcio»):</b> Le sfide si confrontano due alla volta. Per ogni coppia si sceglie 1 (prevale la prima), X (stessa priorità) o 2 (prevale la seconda). Chi risponde indica anche la propria categoria (amministrazione, impresa, associazione, cittadino), così i risultati si possono poi pesare per categoria di rispondenti.</li><li data-e="e1278"><b>Voto su affermazioni:</b> I partecipanti votano frasi brevi e ne aggiungono di proprie; un'analisi mostra i gruppi di opinione e le affermazioni su cui gruppi diversi sono d'accordo.</li><li data-e="e1279"><b>Riquadro «Che cosa manca?»:</b> Uno spazio sempre presente per ciò che le sfide non coprono.</li></ul>
+<div class="tscroll"><table class="meth-t"><thead><tr><th data-e="e1289" scope="col">Metodologia</th><th scope="col"><span class="tag pres">Non digitale</span></th><th scope="col"><span class="tag dig">Digitale</span></th></tr></thead><tbody><tr><th data-e="e1280" scope="row">Voto con pallini</th><td data-e="e1281">Pallini adesivi di colore diverso per Comune</td><td data-e="e1282">Particify<br>Mentimeter</td></tr><tr><th data-e="e1516" scope="row">Confronto a coppie</th><td data-e="e1517">Schedina stampata con le coppie di sfide, da contare insieme</td><td data-e="e1518">Modulo online con una griglia 1 / X / 2 per ogni coppia (per esempio Google Forms o KoboToolbox), con una domanda sulla categoria di chi risponde</td></tr><tr><th data-e="e1283" scope="row">Voto su affermazioni</th><td data-e="e1284">Affermazioni stampate con bollini verdi e rossi</td><td data-e="e1285">Pol.is (open source; account solo per chi organizza)<br>Particify</td></tr><tr><th data-e="e1286" scope="row">«Che cosa manca?»</th><td data-e="e1287">Riquadro sul cartellone</td><td data-e="e1288">Domanda aperta in Particify o Mentimeter</td></tr></tbody></table></div>
+</div>
+</div>
+<div class="quad">
+<div><h4 data-e="e1290">Output</h4><ul class="olist"><li data-e="e1291">Priorità per pubblico e per Comune</li><li data-e="e1292">Punti di accordo</li></ul></div>
+<div><h4 data-e="e1293">Restituzione</h4><p data-e="e1294">I risultati vengono mostrati nello stesso incontro e poi pubblicati.</p></div>
+<div><h4 data-e="e1295">Che cosa evita</h4><p data-e="e1296">Un voto dominato dal Comune o dal pubblico più presente.</p></div>
+<div><h4 data-e="e1297">Buona pratica da mantenere</h4><p data-e="e1298">Lo stesso formato di lavoro per pubblici diversi; il riquadro «Che cosa manca?».</p></div>
+</div>
+<div class="blk"><h4 data-e="e1302">Checklist finale</h4><ul class="check"><li><label><input id="c5-0" type="checkbox"/> <span data-e="e1299">Le priorità dei pubblici sono affiancate.</span></label></li><li><label><input id="c5-1" type="checkbox"/> <span data-e="e1300">I risultati del voto sono separati per Comune.</span></label></li><li><label><input id="c5-2" type="checkbox"/> <span data-e="e1301">I punti di accordo sono evidenziati.</span></label></li></ul></div>
+<div class="blk wide fonti"><h4 data-e="e1303">Fonti</h4><p class="fsrc-label" data-e="e1304">Metodi:</p><div class="fsrc-groups"><div><p class="fsrc-m" data-e="e1305">Voto su affermazioni:</p><ul class="fsrc-list"><li data-e="e1306">Designing Open Democracy, Pol.is, scheda dell'organizzazione</li></ul></div></div><p class="fsrc-label" data-e="e1307">Strumenti digitali:</p><ul class="fsrc-list"><li data-e="e1308">Pagine ufficiali di Particify, Mentimeter, Pol.is, Google Forms e KoboToolbox</li></ul></div>
+<p class="back" data-e="e1309"><a href="#metodo">↑ Torna al percorso</a></p>
+</article>
+<article aria-labelledby="fase-6-t" class="fase card" id="fase-6">
+<header class="fase-head">
+<span aria-hidden="true" class="fnum">6</span>
+<div>
+<p class="eyebrow" data-e="e1310">Fase 6 di 8</p>
+<h3 data-e="e1311" id="fase-6-t">Validare</h3>
+<p class="fobj" data-e="e1312"><b>Obiettivo:</b> Una scelta politica delle sfide, informata dalle fasi precedenti e motivata.</p>
+</div>
+</header>
+<div class="fase-grid">
+<div class="blk"><h4 data-e="e1313">Chi è coinvolto</h4><ul class=""><li data-e="e1314">Guida la fase: l'ente promotore.</li><li data-e="e1315">Decidono: gli amministratori.</li></ul></div>
+<div class="blk"><h4 data-e="e1316">Domande guida</h4><ul class="qs"><li data-e="e1317">Le sfide scelte rispecchiano le priorità emerse?</li><li data-e="e1318">Perché alcune sfide non sono state scelte?</li><li data-e="e1319">Come evolve il ragionamento a partire dalle sfide?</li><li data-e="e1320">Come lo comunichiamo al territorio?</li></ul></div>
+<div class="blk wide"><h4 data-e="e1321">Passi principali</h4><ol class="steps"><li data-e="e1322">Preparare un dossier con le schede tracciabili e il confronto dei pubblici.</li><li data-e="e1323">Discutere e scegliere in un incontro istituzionale.</li><li data-e="e1324">Scrivere un verbale della decisione, con i motivi.</li></ol></div>
+<div class="blk wide">
+<h4 data-e="e1325">Affondo sulle metodologie</h4>
+<ul class="mlist"><li data-e="e1326"><b>Dossier delle sfide:</b> Raccoglie in poche pagine le schede tracciabili e le priorità di ogni pubblico, così la decisione si basa su ciò che è emerso.</li><li data-e="e1327"><b>Verbale motivato:</b> Per ogni sfida scelta o scartata, una riga sul perché.</li></ul>
+<div class="tscroll"><table class="meth-t"><thead><tr><th data-e="e1331" scope="col">Metodologia</th><th scope="col"><span class="tag pres">Non digitale</span></th><th scope="col"><span class="tag dig">Digitale</span></th></tr></thead><tbody><tr><th data-e="e1328" scope="row">Dossier, verbale motivato</th><td data-e="e1329">Documento stampato</td><td data-e="e1330">Documento condiviso con gli strumenti già in uso dall'ente</td></tr></tbody></table></div>
+</div>
+</div>
+<div class="quad">
+<div><h4 data-e="e1332">Output</h4><p data-e="e1333">Sfide approvate, con la motivazione delle scelte.</p></div>
+<div><h4 data-e="e1334">Restituzione</h4><p data-e="e1335">Comunicazione pubblica delle scelte e dei motivi.</p></div>
+<div><h4 data-e="e1336">Che cosa evita</h4><p data-e="e1337">Decisioni prese senza motivazione.</p></div>
+<div><h4 data-e="e1338">Buona pratica da mantenere</h4><p data-e="e1339">La legittimazione politica; il ruolo dell'ente promotore detto chiaramente.</p></div>
+</div>
+<div class="blk"><h4 data-e="e1343">Checklist finale</h4><ul class="check"><li><label><input id="c6-0" type="checkbox"/> <span data-e="e1340">Il dossier è stato condiviso prima dell'incontro.</span></label></li><li><label><input id="c6-1" type="checkbox"/> <span data-e="e1341">Il verbale riporta i motivi delle scelte.</span></label></li><li><label><input id="c6-2" type="checkbox"/> <span data-e="e1342">La comunicazione pubblica è pronta.</span></label></li></ul></div>
+<div class="blk wide fonti"><h4 data-e="e1344">Fonti</h4><p class="fsrc-label" data-e="e1345">Metodi:</p><ul class="fsrc-list"><li data-e="e1346">Di Napoli &amp; Ricciardi (2022), Guida metodologica Smart Village, Rete Rurale Nazionale, p. 15 (stakeholder coinvolti in tutte le fasi)</li></ul></div>
+<p class="back" data-e="e1347"><a href="#metodo">↑ Torna al percorso</a></p>
+</article>
+<article aria-labelledby="fase-7-t" class="fase card" id="fase-7">
+<header class="fase-head">
+<span aria-hidden="true" class="fnum">7</span>
+<div>
+<p class="eyebrow" data-e="e1348">Fase 7 di 8</p>
+<h3 data-e="e1349" id="fase-7-t">Restituire</h3>
+<p class="fobj" data-e="e1350"><b>Obiettivo:</b> Dire a tutti che cosa è emerso e che cosa ne è stato fatto.</p>
+</div>
+</header>
+<div class="fase-grid">
+<div class="blk"><h4 data-e="e1351">Chi è coinvolto</h4><ul class=""><li data-e="e1352">Guidano la fase: ente promotore e partner del consorzio.</li><li data-e="e1353">Partecipano: tutti i cittadini, anche chi non ha partecipato prima.</li></ul></div>
+<div class="blk"><h4 data-e="e1354">Domande guida</h4><ul class="qs"><li data-e="e1355">Chi ha partecipato sa cosa è successo ai suoi contributi?</li><li data-e="e1356">Chi non usa internet riceve le stesse informazioni?</li><li data-e="e1357">Per ogni sfida si capisce a che punto è?</li></ul></div>
+<div class="blk wide"><h4 data-e="e1358">Passi principali</h4><ol class="steps"><li data-e="e1359">Pubblicare lo stato di ogni sfida («avete detto / abbiamo fatto»).</li><li data-e="e1360">Quando è possibile, mostrare le sfide su una mappa del territorio; altrimenti indicare i luoghi di interesse collegati alle sfide.</li><li data-e="e1361">Diffondere gli stessi contenuti in forma stampata.</li><li data-e="e1362">Organizzare un'assemblea pubblica di restituzione.</li></ol></div>
+<div class="blk wide">
+<h4 data-e="e1363">Affondo sulle metodologie</h4>
+<ul class="mlist"><li data-e="e1364"><b>«Avete detto / abbiamo fatto»:</b> Per ogni sfida: cosa è stato detto, cosa è stato deciso, a che punto è (raccolta, in discussione, nella strategia, non presa in carico e perché).</li><li data-e="e1365"><b>Mappa pubblica o luoghi di interesse:</b> Quando è possibile, una mappa mostra quanto è condivisa ogni sfida e dove sono gli spazi per partecipare. In alternativa si indicano i luoghi di interesse collegati alle sfide, soprattutto a quelle legate a spazi fisici: musei, sentieri, fiumi.</li><li data-e="e1366"><b>Assemblea di restituzione:</b> Incontro aperto in cui si presentano i risultati e si raccolgono reazioni.</li></ul>
+<div class="tscroll"><table class="meth-t"><thead><tr><th data-e="e1376" scope="col">Metodologia</th><th scope="col"><span class="tag pres">Non digitale</span></th><th scope="col"><span class="tag dig">Digitale</span></th></tr></thead><tbody><tr><th data-e="e1367" scope="row">«Avete detto / abbiamo fatto»</th><td data-e="e1368">Avvisi stampati in municipio, nei negozi e negli spazi del progetto</td><td data-e="e1369">Sfida pubblicata sulla piattaforma del progetto</td></tr><tr><th data-e="e1370" scope="row">Mappa pubblica o luoghi di interesse</th><td data-e="e1371">Mappa o elenco dei luoghi di interesse appesi in municipio</td><td data-e="e1372">uMap (gratuito, open source, si inserisce in una pagina web)<br>mappa nel sito del progetto</td></tr><tr><th data-e="e1373" scope="row">Assemblea di restituzione</th><td data-e="e1374">Incontro in presenza</td><td data-e="e1375">Diretta o registrazione per chi non c'è</td></tr></tbody></table></div>
+</div>
+</div>
+<div class="quad">
+<div><h4 data-e="e1377">Output</h4><p data-e="e1378">Il quadro pubblico «avete detto / abbiamo fatto».</p></div>
+<div><h4 data-e="e1379">Restituzione</h4><p data-e="e1380">È la fase stessa.</p></div>
+<div><h4 data-e="e1381">Che cosa evita</h4><p data-e="e1382">Una restituzione che resta dentro gli eventi.</p></div>
+<div><h4 data-e="e1383">Buona pratica da mantenere</h4><p data-e="e1384">Restituire gli esiti a chi ha risposto.</p></div>
+</div>
+<div class="blk"><h4 data-e="e1389">Checklist finale</h4><ul class="check"><li><label><input id="c7-0" type="checkbox"/> <span data-e="e1385">Ogni sfida ha uno stato aggiornato.</span></label></li><li><label><input id="c7-1" type="checkbox"/> <span data-e="e1386">La mappa o i luoghi di interesse sono pubblicati.</span></label></li><li><label><input id="c7-2" type="checkbox"/> <span data-e="e1387">Gli avvisi stampati sono esposti.</span></label></li><li><label><input id="c7-3" type="checkbox"/> <span data-e="e1388">L'assemblea è avvenuta.</span></label></li></ul></div>
+<div class="blk wide fonti"><h4 data-e="e1390">Fonti</h4><p class="fsrc-label" data-e="e1391">Metodi:</p><ul class="fsrc-list"><li data-e="e1392">Di Napoli &amp; Ricciardi (2022), Guida metodologica Smart Village, Rete Rurale Nazionale, pp. 24 e 36–37</li><li data-e="e1393">Hanninger, L.-M., Laxa, J., &amp; Ahrens, D. (2021), A roadmap to becoming a smart village, JeDEM, 13(2), pp. 89–109, p. 101</li></ul><p class="fsrc-label" data-e="e1394">Strumenti digitali:</p><ul class="fsrc-list"><li data-e="e1395">Pagina ufficiale di uMap</li></ul></div>
+<p class="back" data-e="e1396"><a href="#metodo">↑ Torna al percorso</a></p>
+</article>
+<article aria-labelledby="fase-8-t" class="fase card" id="fase-8">
+<header class="fase-head">
+<span aria-hidden="true" class="fnum">8</span>
+<div>
+<p class="eyebrow" data-e="e1397">Fase 8 di 8</p>
+<h3 data-e="e1398" id="fase-8-t">Restare in ascolto</h3>
+<p class="fobj" data-e="e1399"><b>Obiettivo:</b> Un canale sempre aperto per segnalare nuovi bisogni e monitorare le sfide esistenti, anche dopo la fine del progetto.</p>
+</div>
+</header>
+<div class="fase-grid">
+<div class="blk"><h4 data-e="e1400">Chi è coinvolto</h4><ul class=""><li data-e="e1401">Guidano la fase: referente locale ed ente promotore.</li><li data-e="e1402">Partecipano: tutti i cittadini, online o negli spazi del progetto con l'aiuto di volontari.</li><li data-e="e1403">Da decidere subito: chi gestisce il canale dopo la fine del progetto.</li></ul></div>
+<div class="blk"><h4 data-e="e1404">Domande guida</h4><ul class="qs"><li data-e="e1405">Dove può andare chi vuole segnalare un bisogno?</li><li data-e="e1406">Chi legge le segnalazioni, e ogni quanto?</li><li data-e="e1407">Cosa succede a una segnalazione dopo che è arrivata?</li></ul></div>
+<div class="blk wide"><h4 data-e="e1408">Passi principali</h4><ol class="steps"><li data-e="e1409">Attivare una consultazione online sempre aperta, con la sua versione su carta.</li><li data-e="e1410">Organizzare gli spazi fisici: dove possibile con volontari che aiutano a compilare, altrimenti con una cassetta in cui le persone possono lasciare il proprio messaggio in autonomia, anche in forma anonima.</li><li data-e="e1411">Leggere e moderare le segnalazioni: collegarle a sfide esistenti o nuove, oppure tenerle monitorate finché lo stesso tema non emerge da più fonti.</li><li data-e="e1412">Fare una revisione periodica delle sfide.</li><li data-e="e1413">Nominare chi gestirà il canale dopo il progetto.</li></ol></div>
+<div class="blk wide">
+<h4 data-e="e1414">Affondo sulle metodologie</h4>
+<ul class="mlist"><li data-e="e1415"><b>Consultazione online:</b> Poche domande semplici su un modulo: qual è il bisogno, dove, chi riguarda. Si compila da soli online oppure con un volontario.</li><li data-e="e1416"><b>Compilazione assistita:</b> Il volontario legge le domande, scrive le risposte, le rilegge alla persona prima di salvarle e chiede il consenso.</li><li data-e="e1417"><b>Moderazione e revisione periodica:</b> I partner del consorzio leggono le segnalazioni prima di pubblicarle e, a intervalli fissi, valutano se e come aggiornare le sfide. Una segnalazione isolata può restare monitorata finché lo stesso tema non emerge da più fonti.</li></ul>
+<div class="tscroll"><table class="meth-t"><thead><tr><th data-e="e1427" scope="col">Metodologia</th><th scope="col"><span class="tag pres">Non digitale</span></th><th scope="col"><span class="tag dig">Digitale</span></th></tr></thead><tbody><tr><th data-e="e1418" scope="row">Consultazione online</th><td data-e="e1419">Scheda cartacea e cassetta negli spazi del progetto</td><td data-e="e1420">KoboToolbox (app offline su Android, server UE)<br>modulo sul sito del progetto con strumento già usato dall'ente promotore</td></tr><tr><th data-e="e1421" scope="row">Compilazione assistita</th><td data-e="e1422">Scheda cartacea compilata insieme</td><td data-e="e1423">KoboToolbox sul tablet del volontario, anche senza connessione</td></tr><tr><th data-e="e1424" scope="row">Moderazione e revisione</th><td data-e="e1425">Registro cartaceo delle segnalazioni</td><td data-e="e1426">Foglio condiviso a uso interno<br>strumenti descritti nella fase «<a href="#fase-2">Ascoltare</a>»</td></tr></tbody></table></div>
+</div>
+</div>
+<div class="quad">
+<div><h4 data-e="e1428">Output</h4><p data-e="e1429">Nuove segnalazioni, che tornano alla fase 2.</p></div>
+<div><h4 data-e="e1430">Restituzione</h4><p data-e="e1431">Lo stato aggiornato sulla pagina della piattaforma.</p></div>
+<div><h4 data-e="e1432">Che cosa evita</h4><p data-e="e1433">Un ascolto che si chiude con la fine del progetto.</p></div>
+<div><h4 data-e="e1434">Buona pratica da mantenere</h4><p data-e="e1435">L'invito «Proponi la tua sfida» sulla piattaforma ufficiale del progetto.</p></div>
+</div>
+<div class="blk"><h4 data-e="e1441">Checklist finale</h4><ul class="check"><li><label><input id="c8-0" type="checkbox"/> <span data-e="e1436">La consultazione è attiva online e su carta.</span></label></li><li><label><input id="c8-1" type="checkbox"/> <span data-e="e1437">Gli spazi hanno orari e volontari, oppure una cassetta per i messaggi.</span></label></li><li><label><input id="c8-2" type="checkbox"/> <span data-e="e1438">Qualcuno è incaricato della moderazione.</span></label></li><li><label><input id="c8-3" type="checkbox"/> <span data-e="e1439">La data della prossima revisione è fissata.</span></label></li><li><label><input id="c8-4" type="checkbox"/> <span data-e="e1440">Il responsabile dopo il progetto è nominato.</span></label></li></ul></div>
+<div class="blk wide fonti"><h4 data-e="e1442">Fonti</h4><p class="fsrc-label" data-e="e1443">Strumenti digitali:</p><ul class="fsrc-list"><li data-e="e1444">Documentazione di KoboToolbox</li></ul></div>
+<p class="back" data-e="e1445"><a href="#metodo">↑ Torna al percorso</a></p>
+</article>
+</div>
+</section><section class="band" id="ruoli">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow" data-e="e66">Ruoli</p>
+<h2 data-e="e67">Chi fa che cosa</h2>
+<p class="lead" data-e="e68">I ruoli sono una proposta. Ogni territorio li assegna in base alle persone e agli enti disponibili.</p>
+</div>
+<div class="roles">
+<div><h3 data-e="e69">Ente promotore</h3><p data-e="e70">Guida il percorso nel territorio. Può essere un'Unione di Comuni, un Comune capofila o un altro ente locale o sovracomunale. Prepara il dossier, comunica le scelte e aggiorna lo stato delle sfide.</p><p class="fases" data-e="e71">Fasi 1, 2, 6, 7, 8</p></div>
+<div><h3 data-e="e72">Partner di progetto</h3><p data-e="e73">Si dividono tra partner del consorzio e altri partner locali di ogni territorio. Costruiscono la mappa degli attori con l'ente promotore. Curano la restituzione insieme all'ente promotore fino alla fine del progetto.</p><p class="fases" data-e="e74">Fasi 1, 7</p></div>
+<div><h3 data-e="e75">Facilitatori</h3><p data-e="e76">Conducono interviste, laboratori e workshop. Annotano le ragioni e le frasi chiave. Preparano i cartelloni e leggono i risultati «pesandoli», in modo che pubblici, territori e Comuni siano rappresentati in modo equilibrato.</p><p class="fases" data-e="e77">Fasi 2, 3, 5</p></div>
+<div><h3 data-e="e78">Referente locale</h3><p data-e="e79">Una persona già conosciuta nel territorio. Fa da ponte tra cittadini e team. Raccoglie idee e anche critiche. Può coordinare i volontari degli spazi e dare continuità dopo il progetto. È comunque un intermediario: non sostituisce l'ascolto diretto.</p><p class="fases" data-e="e80">Nominato nella fase 1 · Fasi 2, 8</p></div>
+<div><h3 data-e="e81">Volontari degli spazi</h3><p data-e="e82">Collaborano all'organizzazione degli eventi che si tengono negli spazi DigiVillae e hanno un ruolo particolare nel tenere attivo l'ascolto e la raccolta delle sfide. Aiutano chi non usa il digitale: compilano la scheda con le persone, rileggono la risposta e chiedono il consenso.</p><p class="fases" data-e="e83">Fase 8</p></div>
+<div><h3 data-e="e1501">Comunità</h3><p data-e="e1502">Cittadini, associazioni e gruppi del territorio. Portano bisogni, idee e sfide negli incontri, nei laboratori e nelle consultazioni. Ricevono la restituzione e possono continuare a segnalare nuovi bisogni.</p><p class="fases" data-e="e1503">Fasi 2, 3, 5, 7, 8</p></div>
+<div><h3 data-e="e1504">Amministratori</h3><p data-e="e1505">Indicano gli attori da coinvolgere. A fine percorso scelgono le sfide e motivano le scelte.</p><p class="fases" data-e="e1506">Fasi 1, 6</p></div>
+<div><h3 data-e="e1507">Team di sintesi e revisore esterno</h3><p data-e="e1508">Il team scrive le schede sfida. Il revisore, che non ha condotto il processo, controlla che la sintesi sia coerente con i criteri.</p><p class="fases" data-e="e1509">Fase 4</p></div>
+<div><h3 data-e="e1510">Responsabile dopo la fine del progetto</h3><p data-e="e1511">Da nominare. Aggiorna la pagina della piattaforma e gestisce il canale aperto.</p><p class="fases" data-e="e1512">Fasi 7, 8</p></div>
+</div>
+</div>
+</section><section class="band mat-head white" id="materiali"><div class="wrap">
+<div class="section-head"><h2 data-e="e556">Materiali e strumenti</h2></div>
+<nav aria-label="Parti di Materiali e strumenti" class="phase-nav mat-nav">
+<a href="#modelli">Template e modelli</a><a href="#strumenti">Strumenti e metodi</a><a href="#privacy">Dati e privacy</a><a href="#fonti">Fonti e riferimenti</a>
+</nav></div></section><section class="band white mat-first" id="modelli">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow" data-e="e557">Template e modelli</p>
+<h2 data-e="e558">Un modello da copiare e adattare</h2>
+</div>
+<div class="models">
+<div class="card model" id="modello-scheda">
+<p class="eyebrow" data-e="e559"><a href="#fase-4">Fase 4</a></p>
+<h3 data-e="e560">Scheda sfida tracciabile</h3>
+<table class="form-t">
+<tr><th data-e="e1521" scope="row">Codice e territorio</th><td data-e="e1520">Sigla del territorio con numero progressivo; territorio pilota a cui appartiene la sfida</td></tr>
+<tr><th data-e="e1523" scope="row">Titolo della sfida</th><td data-e="e1522">Parole semplici e concrete</td></tr>
+<tr><th data-e="e1525" scope="row">Il contesto</th><td data-e="e1524">Dati di base e diagnosi generale: come è emersa la sfida, con alcuni dati chiave</td></tr>
+<tr><th data-e="e1527" scope="row">I «pains» / sintomi del problema</th><td data-e="e1526">I problemi concreti, ognuno con il suo tema (per esempio sviluppo economico; comunità, abitare, qualità della vita)</td></tr>
+<tr><th data-e="e1529" scope="row">Barriere e vincoli</th><td data-e="e1528">Che cosa ostacola oggi una risposta</td></tr>
+<tr><th data-e="e1531" scope="row">Action planning</th><td data-e="e1530">Le azioni proposte, numerate</td></tr>
+<tr><th data-e="e1533" scope="row">Bandi collegati</th><td data-e="e1532">Bandi esistenti, anche su piattaforme esterne</td></tr>
+<tr><th data-e="e1535" scope="row">Best practice</th><td data-e="e1534">Esempi da altri territori</td></tr>
+<tr class="form-sec"><th colspan="2" data-e="e1536">Tracciabilità</th></tr>
+<tr><th data-e="e1538" scope="row">Fonti</th><td data-e="e1537">Interviste, sondaggi, laboratori, incontri: quali verbali e contributi sostengono la sfida</td></tr>
+<tr><th data-e="e1539" scope="row">Comuni coinvolti</th><td> </td></tr>
+<tr><th data-e="e1541" scope="row">Livello di condivisibilità</th><td data-e="e1540">Un Comune, più Comuni, tutto il territorio</td></tr>
+<tr><th data-e="e1543" scope="row">Sostegno per pubblico</th><td data-e="e1542">Stakeholder · cittadini · giovani · amministratori</td></tr>
+<tr><th data-e="e1544" scope="row">Temi controversi collegati</th><td> </td></tr>
+<tr><th data-e="e1546" scope="row">Stato</th><td data-e="e1545">Aggiornato sulla pagina della piattaforma (fase 7)</td></tr>
+</table>
+<p class="note" data-e="e574">In fondo alla scheda: l'invito «Proponi la tua idea» per chi ha una soluzione.</p>
+</div>
+</div>
+</div>
+</section><section class="band" id="strumenti">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow" data-e="e617">Strumenti e metodi</p>
+<h2 data-e="e618">Quattro criteri ideali per ogni strumento digitale</h2>
+<p class="lead" data-e="e619">Per ogni funzione, la guida punta ad indicare almeno due strumenti digitali senza favorire l'uso dell'uno o dell'altro, ma puntando a soddisfare il numero più alto possibile di questi aspetti.</p>
+</div>
+<ul class="criteria">
+<li class="card"><svg aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12l4 4 10-10"></path></svg><span data-e="e1446">Open source, gratuito, senza login per i partecipanti</span></li>
+<li class="card"><svg aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12l4 4 10-10"></path></svg><span data-e="e1447">Usabile senza o con poca formazione</span></li>
+<li class="card"><svg aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12l4 4 10-10"></path></svg><span data-e="e1448">Conforme al GDPR, con accordi per la compliance e il trattamento dei dati personali</span></li>
+<li class="card"><svg aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24"><path d="M5 12l4 4 10-10"></path></svg><span data-e="e1449">Con funzionalità offline</span></li>
+</ul>
+<p class="disclaimer" data-e="e620">Le informazioni sugli strumenti sono state verificate sulle fonti ufficiali l'8 novembre 2026. Prezzi e condizioni possono cambiare.</p>
+</div>
+</section><section class="band white" id="privacy">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow" data-e="e727">Dati e privacy</p>
+<h2 data-e="e728">Quattro regole sui dati</h2>
+</div>
+<ul class="privacy">
+<li class="card"><h3 data-e="e729">Prima il consenso</h3><p data-e="e730">Chiedere il consenso prima di registrare o trascrivere.</p></li>
+<li class="card"><h3 data-e="e731">Solo dati aggregati</h3><p data-e="e732">Pubblicare solo risultati aggregati e anonimizzati. Non mostrare risultati per gruppi troppo piccoli: le persone che hanno portato un tema potrebbero essere riconosciute.</p></li>
+
+<li class="card"><h3 data-e="e735">Accordo sul trattamento dei dati</h3><p data-e="e736">Usare strumenti conformi al GDPR, con un accordo sul trattamento dei dati personali.</p></li>
+<li class="card"><h3 data-e="e737">Dopo il progetto</h3><p data-e="e738">Decidere fin dall'inizio chi custodisce i dati dopo la fine del progetto.</p></li>
+</ul>
+</div>
+</section><section class="band" id="fonti">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow" data-e="e739">Fonti e riferimenti</p>
+<h2 data-e="e740">Riferimenti</h2>
+</div>
+<div class="src-grid">
+<div>
+<h3 data-e="e741">Bibliografia</h3>
+<ul class="refs">
+<li data-e="e742">Chambers, R. (1994). The origins and practice of participatory rural appraisal. World Development, 22(7), 953–969. <a href="https://opendocs.ids.ac.uk/opendocs/handle/20.500.12413/724">https://opendocs.ids.ac.uk/opendocs/handle/20.500.12413/724</a></li>
+<li data-e="e743">Di Napoli, R., &amp; Ricciardi, G. (a cura di) (2022). Guida metodologica. Smart Village: strumenti e metodologie per la costruzione di una strategia integrata. Rete Rurale Nazionale 2021-2023, CREA. <a href="https://www.reterurale.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24294">https://www.reterurale.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/24294</a></li>
+<li data-e="e744">Hanninger, L.-M., Laxa, J., &amp; Ahrens, D. (2021). A roadmap to becoming a smart village: Experiences from living labs in rural Bavaria. JeDEM – eJournal of eDemocracy and Open Government, 13(2), 89–109. <a href="https://doi.org/10.29379/jedem.v13i2.635">https://doi.org/10.29379/jedem.v13i2.635</a></li>
+<li data-e="e745">Institute of Development Studies (s.d.). Participatory Action Research. Participatory Methods. <a href="https://www.participatorymethods.org/methodology/participatory-action-research/">https://www.participatorymethods.org/methodology/participatory-action-research/</a></li>
+<li data-e="e746">Stickdorn, M., &amp; Schneider, J. (Eds.) (2010). This is Service Design Thinking: Basics, Tools, Cases. Amsterdam: BIS Publishers. <a href="https://www.servicedesignbooks.org/isbn/9789063692568/this-is-service-design-thinking">https://www.servicedesignbooks.org/isbn/9789063692568/this-is-service-design-thinking</a></li>
+</ul>
+<h3 data-e="e747">Metodi</h3>
+<ul class="refs">
+<li data-e="e1451">Brailas, A., Tragou, E., &amp; Papachristopoulos, K. (2023). Introduction to Qualitative Data Analysis and Coding with QualCoder. American Journal of Qualitative Research, 7(3), 19–31. <a href="https://doi.org/10.29333/ajqr/13230">https://doi.org/10.29333/ajqr/13230</a></li>
+<li data-e="e1452">Chicago Public Schools (s.d.). Sense Making. Community Toolkit. <a href="https://cps.edu/resources/community-toolkit/toolkit-overview/sense-making">https://cps.edu/resources/community-toolkit/toolkit-overview/sense-making</a></li>
+<li data-e="e1453">CIPD (s.d.). PESTLE analysis. Scheda informativa (factsheet). <a href="https://peopleprofession.cipd.org/en/knowledge/factsheets/pestle-analysis-factsheet/">https://peopleprofession.cipd.org/en/knowledge/factsheets/pestle-analysis-factsheet/</a></li>
+<li data-e="e1454">Design Thinking SocialUP (s.d.). SocialUP Fieldguide: Design Thinking for Social Enterprises and Innovation (strumento Context Map). Toolkit online. <a href="https://toolkit.designthinking-socialup.eu/en/">https://toolkit.designthinking-socialup.eu/en/</a></li>
+<li data-e="e1455">Designing Open Democracy (s.d.). Pol.is. Scheda dell'organizzazione. <a href="https://www.designingopendemocracy.com/organisations/polis/">https://www.designingopendemocracy.com/organisations/polis/</a></li>
+<li data-e="e1456">Gaventa, J. (2006). Finding the Spaces for Change: A Power Analysis. IDS Bulletin, 37(6), 23–33. <a href="https://bulletin.ids.ac.uk/index.php/idsbo/article/view/898">https://bulletin.ids.ac.uk/index.php/idsbo/article/view/898</a></li>
+<li data-e="e1457">Gopal, S., &amp; Clarke, T. (2015). Guide to Actor Mapping. FSG. <a href="https://www.fsg.org/resource/guide-actor-mapping/">https://www.fsg.org/resource/guide-actor-mapping/</a></li>
+<li data-e="e1458">Harvard Business School Online (s.d.). Power Mapping: What It Is &amp; How to Use It. <a href="https://online.hbs.edu/blog/post/power-mapping-what-it-is-and-how-to-use-it">https://online.hbs.edu/blog/post/power-mapping-what-it-is-and-how-to-use-it</a></li>
+<li data-e="e1459">Innovations for Poverty Action (s.d.). Conducting Focus Groups. Guida, versione 1.0. <a href="https://data.poverty-action.org/data-collection/qualitative-methods/focus-groups.html">https://data.poverty-action.org/data-collection/qualitative-methods/focus-groups.html</a></li>
+<li data-e="e1460">ITCILO – International Training Centre of the ILO (s.d.). Three Horizons Framework. Foresight Toolkit, materiale formativo in PDF. <a href="https://training.itcilo.org/delta/Foresight/3-Horizons.pdf">https://training.itcilo.org/delta/Foresight/3-Horizons.pdf</a></li>
+<li data-e="e1461">Latour, B. (1992). Where are the missing masses? The sociology of a few mundane artifacts. In W. Bijker &amp; J. Law (a cura di), Shaping Technology/Building Society (pp. 225–259). Cambridge (MA): MIT Press. <a href="https://www.bruno-latour.fr/node/258.html">https://www.bruno-latour.fr/node/258.html</a></li>
+<li data-e="e1462">Lezaun, J. (2017). Actor-Network Theory. In C. Benzecry, M. Krause &amp; I. Reed (a cura di), Social Theory Now (pp. 305–337). Chicago: University of Chicago Press. <a href="https://www.press.uchicago.edu/ucp/books/book/chicago/S/bo26383995.html">https://www.press.uchicago.edu/ucp/books/book/chicago/S/bo26383995.html</a></li>
+<li data-e="e1463">Sharpe, B., Hodgson, A., Leicester, G., Lyon, A., &amp; Fazey, I. (2016). Three horizons: A pathways practice for transformation. Ecology and Society, 21(2), 47. <a href="https://doi.org/10.5751/ES-08388-210247">https://doi.org/10.5751/ES-08388-210247</a></li>
+<li data-e="e1464">Space Strategies (s.d.). Stakeholder Mapping Analysis. Raccolta di metodi di analisi. <a href="https://spacestrategies.org/articles/">https://spacestrategies.org/articles/</a></li>
+<li data-e="e1465">Spradley, J. P. (2016 [1979]). The Ethnographic Interview. Long Grove (IL): Waveland Press, ristampa. ISBN 978-1-4786-3207-8.</li>
+<li data-e="e1466">Szigeti, H., Messaadia, M., Majumdar, A., &amp; Eynard, B. (2011). STEEP analysis as a tool for building technology roadmaps. eChallenges e-2011 Conference, Firenze. <a href="https://www.researchgate.net/publication/301295829_STEEP_Analysis_as_a_Tool_for_Building_Technology_Roadmaps">https://www.researchgate.net/publication/301295829_STEEP_Analysis_as_a_Tool_for_Building_Technology_Roadmaps</a></li>
+<li data-e="e1467">The World Café Community Foundation (s.d.). World Café Method. <a href="https://theworldcafe.com/key-concepts-resources/world-cafe-method/">https://theworldcafe.com/key-concepts-resources/world-cafe-method/</a></li>
+<li data-e="e1468">Utah State University Libraries (s.d.). Interview Techniques. In Guide to Oral History Interviews and Qualitative Fieldwork. <a href="https://libguides.usu.edu/c.php?g=1428499&amp;p=10708290">https://libguides.usu.edu/c.php?g=1428499&amp;p=10708290</a></li>
+<li data-e="e1469">UX Design Institute (s.d.). What is an empathy map and how do you create one? <a href="https://www.uxdesigninstitute.com/blog/what-is-an-empathy-map/">https://www.uxdesigninstitute.com/blog/what-is-an-empathy-map/</a></li>
+<li data-e="e1470">Youth4Foresight Toolkit (s.d.). Commissione europea, DG INTPA – piattaforma capacity4dev. <a href="https://capacity4dev.europa.eu/resources/INTPA-Foresight/info/youth4foresight-toolkit_en">https://capacity4dev.europa.eu/resources/INTPA-Foresight/info/youth4foresight-toolkit_en</a></li>
+</ul>
+</div>
+<div>
+<h3 data-e="e755">Fonti ufficiali degli strumenti <small style="font-weight:500;color:var(--muted)">(consultate l'8 novembre 2026)</small></h3>
+<ul class="refs">
+<li data-e="e756">draw.io – Diagrams offline. <a href="https://www.drawio.com/blog/diagrams-offline.html">https://www.drawio.com/blog/diagrams-offline.html</a></li>
+<li data-e="e757">IRaMuTeQ – pagina del progetto. <a href="https://sourceforge.net/projects/iramuteq/">https://sourceforge.net/projects/iramuteq/</a></li>
+<li data-e="e758">Jitsi – Authentication on meet.jit.si. <a href="https://jitsi.org/blog/authentication-on-meet-jit-si/">https://jitsi.org/blog/authentication-on-meet-jit-si/</a></li>
+<li data-e="e759">Jitsi Meet – Privacy Not Included. <a href="https://www.mozillafoundation.org/en/privacynotincluded/jitsimeet/">https://www.mozillafoundation.org/en/privacynotincluded/jitsimeet/</a></li>
+<li data-e="e760">KoboToolbox – Collecting data using KoboCollect. <a href="https://support.kobotoolbox.org/data_collection_kobocollect.html">https://support.kobotoolbox.org/data_collection_kobocollect.html</a></li>
+<li data-e="e761">KoboToolbox – Enketo web forms. <a href="https://kobotoolbox-documentation.readthedocs.io/en/latest/enketo.html">https://kobotoolbox-documentation.readthedocs.io/en/latest/enketo.html</a></li>
+<li data-e="e762">KoboToolbox – Compliance with GDPR. <a href="https://support.kobotoolbox.org/gdpr.html">https://support.kobotoolbox.org/gdpr.html</a></li>
+<li data-e="e763">Mentimeter – What is included in the free account. <a href="https://help.mentimeter.com/en/articles/1258367-what-is-included-in-the-free-account">https://help.mentimeter.com/en/articles/1258367-what-is-included-in-the-free-account</a></li>
+<li data-e="e764">Mentimeter – GDPR transparency statement. <a href="https://mentimeter.com/trust/privacy/gdpr-transparency-statement">https://mentimeter.com/trust/privacy/gdpr-transparency-statement</a></li>
+<li data-e="e765">Miro – Help Center (luogo dei dati). <a href="https://help.miro.com/hc/articles/23084283851026">https://help.miro.com/hc/articles/23084283851026</a></li>
+<li data-e="e766">Padlet – GDPR. <a href="https://legal.padlet.com/gdpr">https://legal.padlet.com/gdpr</a></li>
+<li data-e="e767">Particify – Help. <a href="https://particify.de/en/help">https://particify.de/en/help</a></li>
+<li data-e="e768">ECML (Consiglio d'Europa) – scheda Particify. <a href="https://www.ecml.at/en/Resources/ICT-tools/InventoryID/323">https://www.ecml.at/en/Resources/ICT-tools/InventoryID/323</a></li>
+<li data-e="e769">Computational Democracy Project – Pol.is FAQ. <a href="https://compdemocracy.org/FAQ">https://compdemocracy.org/FAQ</a></li>
+<li data-e="e770">Taguette – FAQ. <a href="https://taguette.org/faq.html">https://taguette.org/faq.html</a></li>
+<li data-e="e771">OpenStreetMap Wiki – uMap. <a href="https://wiki.openstreetmap.org/wiki/UMap">https://wiki.openstreetmap.org/wiki/UMap</a></li>
+</ul>
+</div>
+</div>
+<div class="card credits">
+<h3 data-e="e772">Crediti</h3>
+<p data-e="e773">Autrice: Carolina Tardito Baudin.</p>
+<p data-e="e774">Final project del Master ICT for Development and Social Good, Università di Torino.</p>
+<p data-e="e775">Versione di lavoro · novembre 2026.</p>
+</div>
+</div>
+</section>
+<!-- PERCHÉ QUESTA GUIDA -->
+<!-- DIAGRAMMA METODOLOGICO -->
+<!-- 2. DA DOVE NASCE -->
+<!-- 3. PRINCIPI -->
+<!-- 4. PERCORSO -->
+<!-- 5. SCHEDE -->
+<!-- 6. RUOLI -->
+<!-- 7. STRUMENTI -->
+<!-- 8. MODELLI -->
+<!-- 9. PRIVACY -->
+<!-- 10. FONTI -->
+</main>
+<footer>
+<div class="wrap foot-cols">
+<div>
+<b data-e="e776">Guida al percorso partecipativo</b>
+<span data-e="e777">Versione di lavoro · novembre 2026</span>
+<span data-e="e778">Versioni in francese e in inglese in preparazione</span>
+</div>
+<div>
+<b data-e="e779">Progetto DigiVillae</b>
+<a data-e="e780" href="https://digivillae.eu/">digivillae.eu</a>
+<span data-e="e781">Interreg France–Italia ALCOTRA</span>
+</div>
+<div>
+<b data-e="e782">Autrice</b>
+<span data-e="e783">Carolina Tardito Baudin</span>
+<span data-e="e784">Master ICT for Development and Social Good, Università di Torino</span>
+</div>
+</div>
+</footer><script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".subnav a[data-nav]"));
+  var groups = { perche: ["perche", "metodo", "origine"], principi: ["principi"], funziona: ["funziona"], ruoli: ["ruoli"], fasi: ["fasi"], materiali: ["materiali", "modelli", "strumenti", "privacy", "fonti"] };
+  var map = {};
+  Object.keys(groups).forEach(function (k) { groups[k].forEach(function (id) { map[id] = k; }); });
+  var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var current = null;
+  function update() {
+    var y = window.scrollY + 190, active = null;
+    sections.forEach(function (s) { if (s.offsetTop <= y) active = map[s.id]; });
+    if (active === current) return;
+    current = active;
+    links.forEach(function (a) {
+      var on = a.getAttribute("data-nav") === active;
+      a.classList.toggle("on", on);
+      if (on) { a.setAttribute("aria-current", "true"); var w = a.parentNode; var l = a.offsetLeft - 16; if (l < w.scrollLeft || a.offsetLeft + a.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollTo({ left: l, behavior: "auto" }); }
+      else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+</script>
+</body>
+</html>
